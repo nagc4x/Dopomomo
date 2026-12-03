@@ -22,7 +22,7 @@ export function OrderConfirmationPage({ orderId }: { orderId: string }) {
         <button
           type="button"
           onClick={() => navigate('/orders')}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
           View Orders
         </button>
@@ -42,27 +42,27 @@ export function OrderConfirmationPage({ orderId }: { orderId: string }) {
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.1 }}
-          className="w-20 h-20 mx-auto rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600"
+          className="w-20 h-20 mx-auto rounded-full bg-emerald-50 flex items-center justify-center text-[#15803D]"
         >
           <CheckCircle2 className="w-11 h-11" />
         </motion.div>
 
         <div className="space-y-2">
-          <p className="text-xs font-mono font-semibold text-[#FF4B1F]">
+          <p className="text-xs font-mono font-semibold text-[#15803D]">
             ORDER ID: {order.id}
           </p>
           <h1 className="font-display font-extrabold text-3xl text-stone-900">
-            Imaginary Order Confirmed!
+            Order Confirmed!
           </h1>
           <p className="text-sm text-stone-600">
-            {order.restaurantName} has received your dream request for{' '}
+            {order.restaurantName} has received your order for{' '}
             <span className="font-semibold text-stone-900">
               {(() => {
                 const count = order.items.reduce((s, i) => s + i.quantity, 0);
                 return `${count} ${count === 1 ? 'item' : 'items'}`;
               })()}
             </span>{' '}
-            (₹{order.totals.total} fictional credits).
+            (₹{order.totals.total}).
           </p>
         </div>
 
@@ -73,21 +73,21 @@ export function OrderConfirmationPage({ orderId }: { orderId: string }) {
           </p>
           <p>
             <span className="font-semibold text-stone-900">Payment:</span>{' '}
-            {order.paymentMethod.toUpperCase()} (100% simulated)
+            {order.paymentMethod.toUpperCase()} · Paid ₹{order.totals.total}
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => navigate(`/track/${order.id}`)}
-          className="w-full h-12 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-12 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
         >
-          <span>Track Simulated Delivery</span>
+          <span>Track Live Delivery</span>
           <ArrowRight className="w-4 h-4" />
         </button>
 
         <p className="text-xs text-stone-400">
-          Launching live tracking automatically in a moment...
+          Opening live delivery map in a moment...
         </p>
       </motion.div>
     </div>

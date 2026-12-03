@@ -36,6 +36,7 @@ export interface FoodCategory {
   name: FoodCategoryName;
   tagline: string;
   visualKey: VisualKey;
+  imageUrl: string;
 }
 
 export interface CustomizationOption {
@@ -62,7 +63,7 @@ export interface MenuItem {
   isBestseller?: boolean;
   category: FoodCategoryName;
   visualKey: VisualKey;
-  caloriesImaginary: number;
+  imageUrl: string;
   prepMinutes: number;
   customizations: CustomizationGroup[];
 }
@@ -84,6 +85,7 @@ export interface Restaurant {
   neighborhood: string;
   mapCoords: { x: number; y: number };
   visualKey: VisualKey;
+  imageUrl: string;
   tagline: string;
   menu: MenuItem[];
 }
@@ -100,6 +102,7 @@ export interface CartItem {
   isVeg: boolean;
   category: FoodCategoryName;
   visualKey: VisualKey;
+  imageUrl?: string;
   selectedCustomizations: {
     groupTitle: string;
     optionLabel: string;

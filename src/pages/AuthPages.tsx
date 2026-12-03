@@ -32,7 +32,7 @@ export function LoginPage() {
             Welcome Back
           </h1>
           <p className="text-sm text-stone-500">
-            Sign in to sync your imaginary orders, credits, and achievements.
+            Sign in to access your saved addresses, orders, wallet, and rewards.
           </p>
         </div>
 
@@ -52,8 +52,8 @@ export function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="dreamer@example.com"
-                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#FF4B1F]"
+                placeholder="alex@example.com"
+                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
           </div>
@@ -69,7 +69,7 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => navigate('/forgot-password')}
-                className="text-xs font-semibold text-[#FF4B1F] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#15803D] hover:underline cursor-pointer"
               >
                 Forgot password?
               </button>
@@ -83,7 +83,7 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#FF4B1F]"
+                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
           </div>
@@ -97,7 +97,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{loading ? 'Signing in...' : 'Log In'}</span>
             <ArrowRight className="w-4 h-4" />
@@ -110,9 +110,9 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => navigate('/signup')}
-              className="font-semibold text-[#FF4B1F] hover:underline cursor-pointer"
+              className="font-semibold text-[#15803D] hover:underline cursor-pointer"
             >
-              Create Account (5,000 Free Credits)
+              Create Account (₹10,000 Wallet Balance)
             </button>
           </p>
           <button
@@ -158,7 +158,7 @@ export function SignupPage() {
             Create Account
           </h1>
           <p className="text-sm text-stone-500">
-            Start with 5,000 free fictional DOPOMOMO Credits immediately.
+            Start with ₹10,000 in your DOPOMOMO Wallet ready to order.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export function SignupPage() {
               htmlFor="signup-name"
               className="block text-xs font-semibold text-stone-700 mb-1"
             >
-              Player Name
+              Full Name
             </label>
             <div className="relative">
               <User className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -180,7 +180,7 @@ export function SignupPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Aarav Sharma"
-                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#FF4B1F]"
+                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
           </div>
@@ -200,8 +200,8 @@ export function SignupPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="dreamer@example.com"
-                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#FF4B1F]"
+                placeholder="alex@example.com"
+                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
           </div>
@@ -223,7 +223,7 @@ export function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password"
-                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#FF4B1F]"
+                className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
           </div>
@@ -237,9 +237,9 @@ export function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>{loading ? 'Creating Account...' : 'Sign Up & Claim 5,000 CR'}</span>
+            <span>{loading ? 'Creating Account...' : 'Sign Up · ₹10,000 Wallet'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
@@ -250,7 +250,7 @@ export function SignupPage() {
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="font-semibold text-[#FF4B1F] hover:underline cursor-pointer"
+              className="font-semibold text-[#15803D] hover:underline cursor-pointer"
             >
               Log In
             </button>
@@ -265,7 +265,7 @@ export function ForgotPasswordPage() {
   const { navigate } = useDopomomo();
   const [email, setEmail] = useState('');
   const [step, setStep] = useState<'request' | 'reset'>('request');
-  const [simulatedCode, setSimulatedCode] = useState<string | null>(null);
+  const [verificationCode, setVerificationCode] = useState<string | null>(null);
   const [codeInput, setCodeInput] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [message, setMessage] = useState<string | null>(null);
@@ -276,7 +276,7 @@ export function ForgotPasswordPage() {
     setError(null);
     try {
       const res = await api.forgotPassword(email);
-      setSimulatedCode(res.simulatedCode);
+      setVerificationCode(res.simulatedCode);
       setCodeInput(res.simulatedCode);
       setStep('reset');
       setMessage(res.message);
@@ -309,7 +309,7 @@ export function ForgotPasswordPage() {
             Reset Password
           </h1>
           <p className="text-sm text-stone-500">
-            Simulated account recovery for DOPOMOMO players.
+            Account recovery for your DOPOMOMO profile.
           </p>
         </div>
 
@@ -328,24 +328,24 @@ export function ForgotPasswordPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="dreamer@example.com"
-                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                placeholder="alex@example.com"
+                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
             {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
             <button
               type="submit"
-              className="w-full h-11 rounded-xl bg-[#FF4B1F] text-white font-semibold text-sm cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm cursor-pointer"
             >
-              Generate Simulated Reset Code
+              Send Verification Code
             </button>
           </form>
         ) : (
           <form onSubmit={handleReset} className="space-y-4">
-            {simulatedCode && (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-                Simulated Verification Code:{' '}
-                <span className="font-mono font-bold">{simulatedCode}</span>
+            {verificationCode && (
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                Verification Code:{' '}
+                <span className="font-mono font-bold">{verificationCode}</span>
               </div>
             )}
             <div>
@@ -363,7 +363,7 @@ export function ForgotPasswordPage() {
                   required
                   value={codeInput}
                   onChange={(e) => setCodeInput(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-mono"
+                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-stone-50 border border-stone-200 text-sm font-mono focus:outline-none focus:border-[#15803D]"
                 />
               </div>
             </div>
@@ -381,7 +381,7 @@ export function ForgotPasswordPage() {
                 minLength={6}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+                className="w-full h-11 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
               />
             </div>
             {message && (
@@ -390,7 +390,7 @@ export function ForgotPasswordPage() {
             {error && <p className="text-xs font-semibold text-red-600">{error}</p>}
             <button
               type="submit"
-              className="w-full h-11 rounded-xl bg-[#FF4B1F] text-white font-semibold text-sm cursor-pointer"
+              className="w-full h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm cursor-pointer"
             >
               Update Password
             </button>

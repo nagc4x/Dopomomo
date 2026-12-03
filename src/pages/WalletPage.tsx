@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { Gift, RefreshCw, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { RefreshCw, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { useDopomomo } from '../context/DopomomoContext';
 
 export function WalletPage() {
-  const { user, claimDailyBonus, resetWallet } = useDopomomo();
-  const [bonusMessage, setBonusMessage] = useState<string | null>(null);
+  const { user, resetWallet } = useDopomomo();
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
 
-  const handleDailyBonus = async () => {
-    const res = await claimDailyBonus();
-    setBonusMessage(res.message);
-    setTimeout(() => setBonusMessage(null), 3500);
+  const handleResetWallet = async () => {
+    await resetWallet();
+    setResetMessage('Wallet balance reset to ₹10,000.');
+    setTimeout(() => setResetMessage(null), 3500);
   };
 
   return (
@@ -19,23 +19,23 @@ export function WalletPage() {
           DOPOMOMO Wallet
         </h1>
         <p className="text-sm text-stone-500 mt-1">
-          100% fictional game credits. Never sold for real money, endlessly replenishable.
+          Your ₹10,000 dining allowance for fast one-tap checkout across all kitchens.
         </p>
       </div>
 
       {/* Balance Hero Card */}
       <div className="bg-stone-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300">
             <Wallet className="w-4 h-4" />
-            <span>DOPOMOMO CREDITS BALANCE</span>
+            <span>AVAILABLE WALLET BALANCE</span>
           </div>
           <p className="font-mono tabular-nums font-extrabold text-4xl sm:text-5xl">
             ₹{user.walletBalance.toLocaleString('en-IN')}
           </p>
           <p className="text-xs text-stone-400">
-            Fictional credits spent to date: ₹
-            {user.stats.totalCreditsSpent.toLocaleString('en-IN')} · Simulated orders:{' '}
+            Total spent to date: ₹
+            {user.stats.totalCreditsSpent.toLocaleString('en-IN')} · Completed orders:{' '}
             {user.stats.totalOrdersPlaced}
           </p>
         </div>
@@ -43,39 +43,31 @@ export function WalletPage() {
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={handleDailyBonus}
-            className="px-5 py-3 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
-          >
-            <Gift className="w-4 h-4" />
-            <span>Claim Daily Bonus (+500 CR)</span>
-          </button>
-          <button
-            type="button"
-            onClick={resetWallet}
-            className="px-5 py-3 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-700 text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+            onClick={handleResetWallet}
+            className="px-5 py-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
-            <span>Reset to 5,000 CR</span>
+            <span>Reset Wallet to ₹10,000</span>
           </button>
         </div>
       </div>
 
-      {bonusMessage && (
+      {resetMessage && (
         <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold">
-          {bonusMessage}
+          {resetMessage}
         </div>
       )}
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white rounded-2xl border border-stone-200/80 p-5">
-          <p className="text-xs text-stone-500">Total Credits Spent</p>
+          <p className="text-xs text-stone-500">Total Amount Spent</p>
           <p className="font-mono tabular-nums font-bold text-2xl text-stone-900 mt-1">
             ₹{user.stats.totalCreditsSpent.toLocaleString('en-IN')}
           </p>
         </div>
         <div className="bg-white rounded-2xl border border-stone-200/80 p-5">
-          <p className="text-xs text-stone-500">Total Simulated Orders</p>
+          <p className="text-xs text-stone-500">Total Orders Placed</p>
           <p className="font-mono tabular-nums font-bold text-2xl text-stone-900 mt-1">
             {user.stats.totalOrdersPlaced}
           </p>
@@ -107,7 +99,7 @@ export function WalletPage() {
                     className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                       tx.type === 'credit'
                         ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-orange-50 text-[#FF4B1F]'
+                        : 'bg-stone-100 text-stone-700'
                     }`}
                   >
                     {tx.type === 'credit' ? (

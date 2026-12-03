@@ -6,8 +6,8 @@ export const TAX_RATE = 0.05;
 export const AVAILABLE_COUPONS: CouponDefinition[] = [
   {
     code: 'DOPOMO50',
-    title: '50% Off Imaginary Feasts',
-    description: 'Save 50% up to ₹300 on any fictional order above ₹199.',
+    title: '50% Off Orders',
+    description: 'Save 50% up to ₹300 on any order above ₹199.',
     type: 'percent',
     value: 50,
     maxDiscount: 300,
@@ -15,8 +15,8 @@ export const AVAILABLE_COUPONS: CouponDefinition[] = [
   },
   {
     code: 'FIRSTORDER',
-    title: '30% Welcome Illusion',
-    description: 'Enjoy 30% off up to ₹200 on your dream cravings above ₹149.',
+    title: '30% Welcome Offer',
+    description: 'Enjoy 30% off up to ₹200 on orders above ₹149.',
     type: 'percent',
     value: 30,
     maxDiscount: 200,
@@ -24,25 +24,25 @@ export const AVAILABLE_COUPONS: CouponDefinition[] = [
   },
   {
     code: 'FREEDELIVERY',
-    title: 'Zero Imaginary Delivery Fee',
-    description: 'Removes simulated delivery charges on orders above ₹99.',
+    title: 'Free Delivery Unlocked',
+    description: 'Zero delivery charges on orders above ₹99.',
     type: 'free_delivery',
     value: 100,
     minOrder: 99,
   },
   {
     code: 'MIDNIGHT20',
-    title: '20% Midnight Craving Boost',
-    description: 'Flat 20% off up to ₹180 for late-night daydreamers.',
+    title: '20% Late-Night Boost',
+    description: 'Flat 20% off up to ₹180 on evening and late-night orders.',
     type: 'percent',
     value: 20,
     maxDiscount: 180,
     minOrder: 149,
   },
   {
-    code: 'DREAM100',
+    code: 'FEAST100',
     title: 'Flat ₹100 Off',
-    description: 'Instant ₹100 off fictional credits on orders ₹299+.',
+    description: 'Instant ₹100 off on orders ₹299 and above.',
     type: 'flat',
     value: 100,
     minOrder: 299,
@@ -71,7 +71,7 @@ export function validateCoupon(
     return {
       valid: false,
       coupon: null,
-      reason: `Coupon "${normalized}" does not exist in this dimension.`,
+      reason: `Coupon "${normalized}" is not valid or has expired.`,
     };
   }
 

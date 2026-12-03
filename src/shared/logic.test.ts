@@ -1,7 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 import {
   FOOD_CATEGORIES,
+  HERO_IMAGE_URL,
   RESTAURANTS,
   filterAndSortRestaurants,
   searchCatalog,
@@ -12,6 +16,7 @@ import {
   validateCoupon,
 } from './pricing';
 import {
+  STARTING_CREDITS,
   createInitialStats,
   evaluateOrderGamification,
   getPlayerLevel,
@@ -23,11 +28,44 @@ import {
 } from './tracking';
 import { CartItem, OrderRecord } from './types';
 
-test('catalog contains 11 categories and 25 restaurants with 8+ dishes each', () => {
+test('catalog contains 11 categories, 35 restaurants with 15+ dishes each (525+ total), and 100% unique SHA-256 image files', () => {
   assert.equal(FOOD_CATEGORIES.length, 11);
-  assert.equal(RESTAURANTS.length, 25);
+  assert.equal(RESTAURANTS.length, 35);
+
+  const allUrls: string[] = [HERO_IMAGE_URL];
+
+  for (const cat of FOOD_CATEGORIES) {
+    assert.ok(cat.imageUrl, `Category ${cat.name} missing imageUrl`);
+    allUrls.push(cat.imageUrl);
+  }
+
+  let totalDishes = 0;
   for (const r of RESTAURANTS) {
-    assert.ok(r.menu.length >= 8, `${r.name} should have at least 8 items`);
+    assert.ok(r.menu.length >= 15, `${r.name} should have at least 15 items, found ${r.menu.length}`);
+    assert.ok(r.imageUrl, `${r.name} missing imageUrl`);
+    allUrls.push(r.imageUrl);
+    for (const item of r.menu) {
+      totalDishes += 1;
+      assert.ok(item.imageUrl, `${item.name} missing imageUrl`);
+      allUrls.push(item.imageUrl);
+    }
+  }
+
+  assert.ok(totalDishes >= 525, `Expected 525+ dishes, found ${totalDishes}`);
+  const uniqueUrls = new Set(allUrls);
+  assert.equal(
+    uniqueUrls.size,
+    allUrls.length,
+    `Expected all ${allUrls.length} image URLs to be unique, found ${uniqueUrls.size}`
+  );
+
+  const hashes = new Set<string>();
+  for (const url of uniqueUrls) {
+    const absPath = path.resolve(process.cwd(), url.replace(/^\//, ''));
+    assert.ok(fs.existsSync(absPath), `Missing image asset on disk: ${absPath}`);
+    const digest = crypto.createHash('sha256').update(fs.readFileSync(absPath)).digest('hex');
+    assert.ok(!hashes.has(digest), `Duplicate photo file hash found for ${url}`);
+    hashes.add(digest);
   }
 });
 
@@ -61,6 +99,10 @@ test('searchCatalog finds restaurants, dishes, and categories', () => {
   const pizzaSearch = searchCatalog('Pizza District');
   assert.ok(pizzaSearch.restaurants.some((r) => r.name === 'Pizza District'));
   assert.ok(pizzaSearch.categories.some((c) => c.name === 'Pizza'));
+
+  const momoSearch = searchCatalog('Momo');
+  assert.ok(momoSearch.restaurants.some((r) => r.id === 'himalayan-momo-house'));
+  assert.ok(momoSearch.dishes.length >= 15);
 });
 
 test('calculateCartTotals matches accurate INR math and coupons', () => {
@@ -77,6 +119,7 @@ test('calculateCartTotals matches accurate INR math and coupons', () => {
       isVeg: false,
       category: 'Burgers',
       visualKey: 'photo_burger',
+      imageUrl: '/src/assets/images/dishes/burger-factory-item-1.jpg',
       selectedCustomizations: [],
     },
     {
@@ -91,6 +134,7 @@ test('calculateCartTotals matches accurate INR math and coupons', () => {
       isVeg: true,
       category: 'Fast Food',
       visualKey: 'art_fries',
+      imageUrl: '/src/assets/images/dishes/burger-factory-item-2.jpg',
       selectedCustomizations: [],
     },
     {
@@ -105,6 +149,7 @@ test('calculateCartTotals matches accurate INR math and coupons', () => {
       isVeg: true,
       category: 'Beverages',
       visualKey: 'art_milkshake',
+      imageUrl: '/src/assets/images/dishes/burger-factory-item-3.jpg',
       selectedCustomizations: [],
     },
   ];
@@ -117,7 +162,7 @@ test('calculateCartTotals matches accurate INR math and coupons', () => {
   assert.equal(noCoupon.total, 462);
 
   const dopomo50 = calculateCartTotals(sampleItems, 30, 'DOPOMO50');
-  assert.equal(dopomo50.discount, 204); // 50% of 407 rounded
+  assert.equal(dopomo50.discount, 204);
   assert.equal(dopomo50.taxes, Math.round((407 - 204) * 0.05));
   assert.equal(dopomo50.appliedCoupon?.code, 'DOPOMO50');
 
@@ -138,7 +183,9 @@ test('customization pricing and coupon validation handle edge cases', () => {
   assert.equal(validateCoupon('dopomo50', 300).valid, true);
 });
 
-test('gamification unlocks achievements, awards XP and bonus credits', () => {
+test('wallet allowance is strictly 10000 and gamification awards XP without inflating wallet', () => {
+  assert.equal(STARTING_CREDITS, 10000);
+
   const stats = createInitialStats();
   const sampleOrder: OrderRecord = {
     id: 'DPM-100001',
@@ -157,6 +204,7 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
         isVeg: false,
         category: 'Burgers',
         visualKey: 'photo_burger',
+        imageUrl: '/src/assets/images/dishes/midnight-munchies-item-1.jpg',
         selectedCustomizations: [],
       },
       {
@@ -171,6 +219,7 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
         isVeg: true,
         category: 'Pizza',
         visualKey: 'photo_pizza',
+        imageUrl: '/src/assets/images/dishes/midnight-munchies-item-2.jpg',
         selectedCustomizations: [],
       },
     ],
@@ -183,7 +232,7 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
       total: 1096,
       appliedCoupon: {
         code: 'MIDNIGHT20',
-        title: '20% Midnight Craving Boost',
+        title: '20% Late-Night Boost',
         description: '',
         type: 'percent',
         value: 20,
@@ -195,8 +244,8 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
     address: {
       id: 'addr-1',
       label: 'Home',
-      line1: '42 Cloud Lane',
-      landmark: 'Near Illusion Park',
+      line1: '108 12th Main Road, Indiranagar',
+      landmark: 'Near CMH Metro Station',
       city: 'Bengaluru',
       coords: { x: 460, y: 260 },
     },
@@ -206,7 +255,7 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
     createdAt: '2026-12-02T09:00:00Z',
     durationSeconds: 24,
     partnerName: 'Roshan K.',
-    twistHeadline: 'Your order has achieved enlightenment.',
+    twistHeadline: 'Delivered fresh to your doorstep.',
   };
 
   const result = evaluateOrderGamification(
@@ -221,8 +270,9 @@ test('gamification unlocks achievements, awards XP and bonus credits', () => {
   assert.ok(unlockedIds.includes('midnight_craver'));
   assert.ok(unlockedIds.includes('coupon_hunter'));
   assert.ok(unlockedIds.includes('big_spender'));
-  assert.ok(!unlockedIds.includes('pizza_lover')); // only 2 pizzas
+  assert.ok(!unlockedIds.includes('pizza_lover'));
   assert.ok(result.xpEarned > 500);
+  assert.equal(result.bonusCreditsEarned, 0);
   assert.ok(getPlayerLevel(result.nextStats.xp).level >= 3);
 });
 

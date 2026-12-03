@@ -74,28 +74,28 @@ export function ProfilePage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-      {/* Top Player Card */}
+      {/* Top Member Card */}
       <div className="bg-white rounded-2xl border border-stone-200/80 p-6 flex flex-wrap items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <p className="text-xs font-mono font-semibold text-[#FF4B1F]">
-            LEVEL {level.level} · {level.title.toUpperCase()}
+          <p className="text-xs font-mono font-semibold text-[#15803D]">
+            TIER {level.level} · {level.title.toUpperCase()}
           </p>
           <h1 className="font-display font-extrabold text-3xl text-stone-900">
             {user.name}
           </h1>
           <p className="text-sm text-stone-500">
-            {user.isGuest ? 'Guest Session (Local Storage)' : user.email}
+            {user.isGuest ? 'Guest Profile (Saved Locally)' : user.email}
           </p>
           <div className="pt-2 w-64 max-w-full space-y-1">
             <div className="h-2 rounded-full bg-stone-100 overflow-hidden">
               <div
-                className="h-full bg-[#FF4B1F] rounded-full transition-all"
+                className="h-full bg-[#15803D] rounded-full transition-all"
                 style={{ width: `${xpProgress}%` }}
               />
             </div>
             <p className="text-xs font-mono tabular-nums text-stone-500">
               {user.stats.xp} XP
-              {level.nextLevelXp ? ` / ${level.nextLevelXp} XP` : ' (MAX LEVEL)'}
+              {level.nextLevelXp ? ` / ${level.nextLevelXp} XP` : ' (MAX TIER)'}
             </p>
           </div>
         </div>
@@ -104,7 +104,7 @@ export function ProfilePage() {
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            className="px-4 py-2 rounded-xl bg-orange-50 text-[#C2410C] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-emerald-50 text-[#166534] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Wallet className="w-4 h-4" />
             <span>Wallet</span>
@@ -114,7 +114,7 @@ export function ProfilePage() {
             onClick={() => navigate('/achievements')}
             className="px-4 py-2 rounded-xl bg-stone-100 text-stone-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Award className="w-4 h-4 text-amber-500" />
+            <Award className="w-4 h-4 text-[#15803D]" />
             <span>Achievements</span>
           </button>
           <button
@@ -122,8 +122,8 @@ export function ProfilePage() {
             onClick={() => navigate('/stats')}
             className="px-4 py-2 rounded-xl bg-stone-100 text-stone-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <BarChart3 className="w-4 h-4 text-[#FF4B1F]" />
-            <span>Statistics</span>
+            <BarChart3 className="w-4 h-4 text-[#15803D]" />
+            <span>Insights</span>
           </button>
           <button
             type="button"
@@ -137,7 +137,7 @@ export function ProfilePage() {
             <button
               type="button"
               onClick={() => navigate('/signup')}
-              className="px-4 py-2 rounded-xl bg-[#FF4B1F] text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold cursor-pointer"
             >
               Sign Up to Save
             </button>
@@ -180,7 +180,7 @@ export function ProfilePage() {
               minLength={2}
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
             />
           </div>
           <div>
@@ -188,14 +188,14 @@ export function ProfilePage() {
               htmlFor="profile-phone"
               className="block text-xs font-semibold text-stone-600 mb-1"
             >
-              Fictional Phone
+              Phone Number
             </label>
             <input
               id="profile-phone"
               type="text"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
             />
           </div>
           <div>
@@ -211,7 +211,7 @@ export function ProfilePage() {
               onChange={(e) =>
                 setFavoriteCuisine(e.target.value as FoodCategoryName)
               }
-              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm"
+              className="w-full h-10 px-3 rounded-xl bg-stone-50 border border-stone-200 text-sm focus:outline-none focus:border-[#15803D]"
             >
               {FOOD_CATEGORIES.map((c) => (
                 <option key={c.id} value={c.name}>
@@ -227,7 +227,7 @@ export function ProfilePage() {
           )}
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-sm font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
           >
             Save Profile
           </button>
@@ -237,12 +237,12 @@ export function ProfilePage() {
         <div className="bg-white rounded-2xl border border-stone-200/80 p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display font-bold text-xl text-stone-900">
-              Saved Fictional Addresses
+              Saved Addresses
             </h2>
             <button
               type="button"
               onClick={() => setShowAddrForm((s) => !s)}
-              className="text-xs font-semibold text-[#FF4B1F] inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#15803D] inline-flex items-center gap-1 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add</span>
@@ -257,7 +257,7 @@ export function ProfilePage() {
               <input
                 type="text"
                 required
-                placeholder="Label (e.g. Cloud Loft)"
+                placeholder="Label (e.g. Home, Office)"
                 value={addrForm.label}
                 onChange={(e) =>
                   setAddrForm((a) => ({ ...a, label: e.target.value }))
@@ -312,7 +312,7 @@ export function ProfilePage() {
               >
                 <div>
                   <div className="flex items-center gap-1.5 text-sm font-semibold text-stone-900">
-                    <MapPin className="w-4 h-4 text-[#FF4B1F]" />
+                    <MapPin className="w-4 h-4 text-[#15803D]" />
                     <span>{addr.label}</span>
                   </div>
                   <p className="text-xs text-stone-600 mt-0.5">{addr.line1}</p>
@@ -351,13 +351,13 @@ export function OrderHistoryPage() {
             Order History
           </h1>
           <p className="text-sm text-stone-500 mt-1">
-            Every imaginary feast you have ordered and every empty box delivered.
+            View past orders, receipts, and active deliveries.
           </p>
         </div>
         <button
           type="button"
           onClick={() => navigate('/restaurants')}
-          className="px-4 py-2 rounded-xl bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
           Order Again
         </button>
@@ -367,15 +367,15 @@ export function OrderHistoryPage() {
         <div className="bg-white rounded-2xl border border-stone-200/80 p-12 text-center space-y-3">
           <Clock className="w-8 h-8 text-stone-400 mx-auto" />
           <h2 className="font-display font-bold text-xl text-stone-900">
-            No imaginary orders yet
+            No orders yet
           </h2>
           <p className="text-sm text-stone-500">
-            Place your first simulated order to unlock tracking, XP, and achievements.
+            Place your first order to track live delivery, earn XP, and unlock rewards.
           </p>
           <button
             type="button"
             onClick={() => navigate('/restaurants')}
-            className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
           >
             Browse Restaurants
           </button>
@@ -397,10 +397,8 @@ export function OrderHistoryPage() {
                     {new Date(order.createdAt).toLocaleString()}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-[#FF4B1F]">
-                    {order.status === 'completed'
-                      ? 'Delivered: Absolutely Nothing'
-                      : 'In Transit'}
+                  <span className="font-semibold text-[#15803D]">
+                    {order.status === 'completed' ? 'Delivered' : 'In Transit'}
                   </span>
                 </div>
                 <h3 className="font-display font-bold text-lg text-stone-900">
@@ -415,7 +413,7 @@ export function OrderHistoryPage() {
 
               <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0">
                 <span className="font-mono tabular-nums font-bold text-base text-stone-900">
-                  ₹{order.totals.total} CR
+                  ₹{order.totals.total}
                 </span>
                 <div className="flex gap-2">
                   <button

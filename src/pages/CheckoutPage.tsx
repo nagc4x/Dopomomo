@@ -4,7 +4,6 @@ import {
   CreditCard,
   MapPin,
   Plus,
-  ShieldAlert,
   Smartphone,
   Wallet,
 } from 'lucide-react';
@@ -27,7 +26,7 @@ export function CheckoutPage() {
   );
   const [showNewAddress, setShowNewAddress] = useState(false);
   const [newAddr, setNewAddr] = useState({
-    label: 'Imaginary HQ',
+    label: 'Work',
     line1: '',
     landmark: '',
     city: 'Bengaluru',
@@ -35,7 +34,7 @@ export function CheckoutPage() {
   const [contactName, setContactName] = useState(user.name);
   const [contactPhone, setContactPhone] = useState(user.phone);
   const [instructions, setInstructions] = useState(
-    'Ring imaginary doorbell twice and evaporate quietly.'
+    'Leave at the front door and ring the bell once.'
   );
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('wallet');
   const [submitting, setSubmitting] = useState(false);
@@ -50,7 +49,7 @@ export function CheckoutPage() {
         <button
           type="button"
           onClick={() => navigate('/restaurants')}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] text-white font-semibold text-sm cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm cursor-pointer"
         >
           Browse Restaurants
         </button>
@@ -71,7 +70,7 @@ export function CheckoutPage() {
 
   const handlePlaceOrder = async () => {
     if (!activeAddress) {
-      setError('Please select or add a fictional delivery address.');
+      setError('Please select or add a delivery address.');
       return;
     }
     setError(null);
@@ -99,45 +98,33 @@ export function CheckoutPage() {
     {
       id: 'wallet',
       title: 'DOPOMOMO Wallet',
-      subtitle: `Available balance: ₹${user.walletBalance.toLocaleString('en-IN')} fictional credits`,
-      icon: <Wallet className="w-5 h-5 text-[#FF4B1F]" />,
+      subtitle: `Available balance: ₹${user.walletBalance.toLocaleString('en-IN')}`,
+      icon: <Wallet className="w-5 h-5 text-[#15803D]" />,
     },
     {
       id: 'upi',
-      title: 'Simulated UPI',
-      subtitle: 'Instant fictional transfer via dreamer@dopomomo',
+      title: 'UPI Instant Pay',
+      subtitle: 'Fast one-tap payment via alex@dopomomo',
       icon: <Smartphone className="w-5 h-5 text-emerald-600" />,
     },
     {
       id: 'card',
-      title: 'Simulated Card (Fictional •••• 0000)',
-      subtitle: 'Pretend Visa Platinum — never asks for real card numbers',
+      title: 'Saved Card (•••• 4242)',
+      subtitle: 'Visa Platinum one-click express checkout',
       icon: <CreditCard className="w-5 h-5 text-sky-600" />,
     },
     {
       id: 'cod',
-      title: 'Cash on Delivery (Fictional)',
-      subtitle: 'Pay imaginary cash for an imaginary empty box',
-      icon: <Banknote className="w-5 h-5 text-amber-600" />,
+      title: 'Cash on Delivery',
+      subtitle: 'Pay in cash when your order arrives at the door',
+      icon: <Banknote className="w-5 h-5 text-emerald-700" />,
     },
   ];
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
-        <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-        <div>
-          <p className="text-sm font-bold text-amber-950">
-            You&apos;re playing DOPOMOMO. No actual money will be charged and no food will be delivered.
-          </p>
-          <p className="text-xs text-amber-800 mt-0.5">
-            Never enter real banking credentials or personal home addresses. Fictional locations and game credits only.
-          </p>
-        </div>
-      </div>
-
       <h1 className="font-display font-extrabold text-3xl text-stone-900">
-        Simulated Checkout
+        Order Checkout
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -146,12 +133,12 @@ export function CheckoutPage() {
           <section className="bg-white rounded-2xl border border-stone-200/80 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-lg text-stone-900">
-                1. Fictional Delivery Address
+                1. Delivery Address
               </h2>
               <button
                 type="button"
                 onClick={() => setShowNewAddress((s) => !s)}
-                className="text-xs font-semibold text-[#FF4B1F] inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[#15803D] inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Address</span>
@@ -168,12 +155,12 @@ export function CheckoutPage() {
                     onClick={() => setSelectedAddressId(addr.id)}
                     className={`text-left p-3.5 rounded-xl border transition-colors cursor-pointer ${
                       selected
-                        ? 'border-[#FF4B1F] bg-orange-50/50'
+                        ? 'border-[#15803D] bg-emerald-50/50'
                         : 'border-stone-200 hover:border-stone-300'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-semibold text-sm text-stone-900">
-                      <MapPin className="w-4 h-4 text-[#FF4B1F]" />
+                      <MapPin className="w-4 h-4 text-[#15803D]" />
                       <span>{addr.label}</span>
                     </div>
                     <p className="text-xs text-stone-600 mt-1">{addr.line1}</p>
@@ -192,7 +179,7 @@ export function CheckoutPage() {
                 className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3"
               >
                 <p className="text-xs font-semibold text-stone-700">
-                  Add Fictional Destination
+                  Add New Delivery Destination
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
@@ -202,7 +189,7 @@ export function CheckoutPage() {
                     onChange={(e) =>
                       setNewAddr((a) => ({ ...a, label: e.target.value }))
                     }
-                    placeholder="Label (e.g. Cloud Desk)"
+                    placeholder="Label (e.g. Home, Office)"
                     className="h-9 px-3 rounded-lg bg-white border border-stone-200 text-sm"
                   />
                   <input
@@ -223,7 +210,7 @@ export function CheckoutPage() {
                   onChange={(e) =>
                     setNewAddr((a) => ({ ...a, line1: e.target.value }))
                   }
-                  placeholder="Fictional street address"
+                  placeholder="Street address, apartment or floor"
                   className="w-full h-9 px-3 rounded-lg bg-white border border-stone-200 text-sm"
                 />
                 <input
@@ -240,7 +227,7 @@ export function CheckoutPage() {
                     type="submit"
                     className="px-4 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-semibold cursor-pointer"
                   >
-                    Save Fictional Address
+                    Save Address
                   </button>
                   <button
                     type="button"
@@ -257,7 +244,7 @@ export function CheckoutPage() {
           {/* Contact & Instructions */}
           <section className="bg-white rounded-2xl border border-stone-200/80 p-5 space-y-4">
             <h2 className="font-display font-bold text-lg text-stone-900">
-              2. Contact & Delivery Instructions
+              2. Contact &amp; Delivery Instructions
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -265,7 +252,7 @@ export function CheckoutPage() {
                   htmlFor="checkout-name"
                   className="block text-xs font-semibold text-stone-600 mb-1"
                 >
-                  Player Name
+                  Full Name
                 </label>
                 <input
                   id="checkout-name"
@@ -280,7 +267,7 @@ export function CheckoutPage() {
                   htmlFor="checkout-phone"
                   className="block text-xs font-semibold text-stone-600 mb-1"
                 >
-                  Fictional Phone
+                  Phone Number
                 </label>
                 <input
                   id="checkout-phone"
@@ -308,10 +295,10 @@ export function CheckoutPage() {
             </div>
           </section>
 
-          {/* Fictional Payment Methods */}
+          {/* Payment Methods */}
           <section className="bg-white rounded-2xl border border-stone-200/80 p-5 space-y-3">
             <h2 className="font-display font-bold text-lg text-stone-900">
-              3. Simulated Payment Method
+              3. Payment Method
             </h2>
             <div className="space-y-2.5">
               {paymentOptions.map((opt) => (
@@ -319,7 +306,7 @@ export function CheckoutPage() {
                   key={opt.id}
                   className={`flex items-center gap-3.5 p-3.5 rounded-xl border cursor-pointer transition-colors ${
                     paymentMethod === opt.id
-                      ? 'border-[#FF4B1F] bg-orange-50/40'
+                      ? 'border-[#15803D] bg-emerald-50/40'
                       : 'border-stone-200 hover:bg-stone-50'
                   }`}
                 >
@@ -328,7 +315,7 @@ export function CheckoutPage() {
                     name="paymentMethod"
                     checked={paymentMethod === opt.id}
                     onChange={() => setPaymentMethod(opt.id)}
-                    className="accent-[#FF4B1F] w-4 h-4"
+                    className="accent-[#15803D] w-4 h-4"
                   />
                   <div className="shrink-0">{opt.icon}</div>
                   <div>
@@ -397,11 +384,11 @@ export function CheckoutPage() {
                 <span className="font-mono tabular-nums">₹{cartTotals.platformFee}</span>
               </div>
               <div className="flex justify-between text-stone-600">
-                <span>Imaginary Taxes (5%)</span>
+                <span>GST &amp; Taxes (5%)</span>
                 <span className="font-mono tabular-nums">₹{cartTotals.taxes}</span>
               </div>
               <div className="pt-2 border-t border-stone-200 flex justify-between font-bold text-lg text-stone-900">
-                <span>Total (Fictional)</span>
+                <span>Total</span>
                 <span className="font-mono tabular-nums">₹{cartTotals.total}</span>
               </div>
             </div>
@@ -416,10 +403,10 @@ export function CheckoutPage() {
               type="button"
               disabled={submitting}
               onClick={handlePlaceOrder}
-              className="w-full h-12 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] disabled:opacity-60 text-white font-bold text-sm cursor-pointer transition-colors"
+              className="w-full h-12 rounded-xl bg-[#15803D] hover:bg-[#166534] disabled:opacity-60 text-white font-bold text-sm cursor-pointer transition-colors"
             >
               {submitting
-                ? 'Simulating Payment...'
+                ? 'Placing Order...'
                 : `PLACE ORDER · ₹${cartTotals.total}`}
             </button>
           </div>

@@ -1,6 +1,6 @@
 {
   "name": "DOPOMOMO",
-  "description": "Order it. Pay for it. Dream about it. An entertaining imaginary food delivery simulation game.",
+  "description": "Order it. Pay for it. Savor every bite. Fast online food ordering and live delivery tracking.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

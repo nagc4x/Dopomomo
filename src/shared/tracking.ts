@@ -11,62 +11,62 @@ export const TRACKING_STAGES: TrackingStageConfig[] = [
   {
     id: 'confirmed',
     label: 'Order Confirmed',
-    subtitle: 'The restaurant has acknowledged your craving.',
+    subtitle: 'The restaurant has received and accepted your order.',
     progressThreshold: 0.0,
   },
   {
     id: 'preparing',
-    label: 'Restaurant is Preparing Your Food',
-    subtitle: 'Chefs are passionately imagining fresh ingredients.',
+    label: 'Preparing Your Food',
+    subtitle: 'Chefs are freshly cooking and plating your dishes.',
     progressThreshold: 0.16,
   },
   {
     id: 'packed',
-    label: 'Your Food is Packed',
-    subtitle: 'Sealed in an insulated box of pure culinary optimism.',
+    label: 'Order Packed & Sealed',
+    subtitle: 'Tamper-evident sealed and kept hot in an insulated bag.',
     progressThreshold: 0.34,
   },
   {
     id: 'assigned',
     label: 'Delivery Partner Assigned',
-    subtitle: 'A dedicated daydream courier has accepted the mission.',
+    subtitle: 'Your delivery partner has arrived at the restaurant for pickup.',
     progressThreshold: 0.48,
   },
   {
     id: 'picked_up',
     label: 'Order Picked Up',
-    subtitle: 'Your partner has left the kitchen and entered traffic.',
+    subtitle: 'Your partner has picked up your order and is heading your way.',
     progressThreshold: 0.62,
   },
   {
     id: 'on_the_way',
-    label: 'Your Order is On The Way',
-    subtitle: 'Taking an unexpected scenic detour near your block.',
+    label: 'Out for Delivery',
+    subtitle: 'Navigating neighborhood streets toward your doorstep.',
     progressThreshold: 0.78,
   },
   {
     id: 'delivered',
-    label: 'DELIVERY COMPLETED',
-    subtitle: 'Congratulations! You successfully received absolutely nothing.',
+    label: 'Order Delivered',
+    subtitle: 'Delivered fresh to your doorstep. Enjoy your meal!',
     progressThreshold: 1.0,
   },
 ];
 
 export const TWIST_MESSAGES: string[] = [
-  'Your delivery partner is taking a mysterious shortcut.',
-  'Your food has entered another dimension.',
-  'The restaurant is still thinking about your order.',
-  'Your delivery partner is experiencing philosophical difficulties.',
-  'Your food is almost there. Probably.',
-  'Your order has achieved enlightenment.',
+  'Taking the express lane via 100 Feet Road to reach faster.',
+  'Cleared the main signal and heading straight toward your block.',
+  'Food is packed hot in an insulated thermal carrier.',
+  'Turning onto your street — arriving in just a moment.',
+  'Almost at your gate! Get ready to dig in.',
+  'Approaching your delivery drop point right on schedule.',
 ];
 
 export const DELIVERY_PARTNERS = [
-  'Roshan K. (Quantum Scooter)',
-  'Meera S. (Astral Express)',
-  'Vikram D. (Zero-Calorie Courier)',
-  'Ananya P. (Daydream Fleet)',
-  'Kabir M. (Imaginary Turbo)',
+  'Roshan K. · 4.9 ★',
+  'Meera S. · 4.9 ★',
+  'Vikram D. · 4.8 ★',
+  'Ananya P. · 4.9 ★',
+  'Kabir M. · 4.8 ★',
 ];
 
 export interface RoutePoint {
@@ -74,10 +74,6 @@ export interface RoutePoint {
   y: number;
 }
 
-/**
- * Generates a realistic multi-turn city route with a hilarious detour loop
- * right before the final stretch.
- */
 export function buildSimulatedRoute(
   start: RoutePoint,
   end: RoutePoint
@@ -90,7 +86,6 @@ export function buildSimulatedRoute(
     start,
     { x: start.x + spanX * 0.25, y: start.y },
     { x: start.x + spanX * 0.25, y: midY - 22 },
-    // Scenic detour arc around Quantum Roundabout
     { x: midX + 20, y: midY - 42 },
     { x: midX + 68, y: midY - 10 },
     { x: midX + 52, y: midY + 34 },

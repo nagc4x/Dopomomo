@@ -15,11 +15,11 @@ export function RestaurantCard({
       <button
         type="button"
         onClick={() => onSelect(restaurant.id)}
-        className="text-left w-full flex flex-col flex-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FF4B1F]"
+        className="text-left w-full flex flex-col flex-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#15803D]"
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100">
           <FoodVisual
-            visualKey={restaurant.visualKey}
+            imageUrl={restaurant.imageUrl}
             alt={restaurant.name}
             className="transition-transform duration-300 group-hover:scale-[1.03]"
           />
@@ -47,7 +47,7 @@ export function RestaurantCard({
         <div className="p-4 flex-1 flex flex-col justify-between gap-2">
           <div>
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display font-bold text-base text-stone-900 leading-snug group-hover:text-[#FF4B1F] transition-colors">
+              <h3 className="font-display font-bold text-base text-stone-900 leading-snug group-hover:text-[#15803D] transition-colors">
                 {restaurant.name}
               </h3>
               <span className="inline-flex items-center gap-1 text-xs font-bold text-stone-900 font-mono tabular-nums shrink-0 pt-0.5">

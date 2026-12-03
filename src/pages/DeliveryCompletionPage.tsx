@@ -1,72 +1,55 @@
 import React, { useState } from 'react';
-import { Award, History, RotateCcw, Sparkles } from 'lucide-react';
+import { Award, CheckCircle2, History, RotateCcw, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useDopomomo } from '../context/DopomomoContext';
 
-function AnimatedEmptyBox({ opened }: { opened: boolean }) {
+function DeliveredSeal({ active }: { active: boolean }) {
   return (
-    <div className="relative w-48 h-44 mx-auto select-none">
-      <svg viewBox="0 0 200 180" className="w-full h-full" aria-hidden="true">
-        {/* Shadow */}
-        <ellipse cx="100" cy="158" rx="68" ry="12" fill="rgba(24,20,17,0.1)" />
-
-        {/* Floating sparkles / comical moth when opened */}
-        {opened && (
+    <div className="relative w-44 h-40 mx-auto select-none flex items-center justify-center">
+      <svg viewBox="0 0 180 160" className="w-full h-full" aria-hidden="true">
+        <ellipse cx="90" cy="142" rx="58" ry="10" fill="rgba(21,128,61,0.12)" />
+        {/* Thermal delivery bag */}
+        <rect
+          x="44"
+          y="46"
+          width="92"
+          height="84"
+          rx="14"
+          fill="#DCFCE7"
+          stroke="#15803D"
+          strokeWidth="3"
+        />
+        {/* Bag top flap */}
+        <path
+          d="M44 62 Q90 76 136 62 L136 48 Q136 40 128 40 L52 40 Q44 40 44 48 Z"
+          fill="#15803D"
+        />
+        {/* Handle */}
+        <path
+          d="M72 40 C72 24 108 24 108 40"
+          fill="none"
+          stroke="#14532D"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        {/* Center checkmark crest */}
+        <circle cx="90" cy="96" r="22" fill="#15803D" />
+        <path
+          d="M80 96 L87 103 L101 89"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {active && (
           <g>
-            <circle cx="72" cy="48" r="3" fill="#FF8F1F" />
-            <circle cx="132" cy="40" r="4" fill="#FF4B1F" />
-            <circle cx="100" cy="28" r="2.5" fill="#FBBF24" />
-            <path
-              d="M95 56 Q100 46 105 56 Q112 52 108 62 Q100 66 92 62 Q88 52 95 56 Z"
-              fill="#78716C"
-            />
+            <circle cx="32" cy="44" r="3.5" fill="#16A34A" />
+            <circle cx="148" cy="40" r="4" fill="#22C55E" />
+            <circle cx="152" cy="88" r="2.5" fill="#15803D" />
+            <circle cx="28" cy="84" r="2.5" fill="#15803D" />
           </g>
         )}
-
-        {/* Open flaps */}
-        <polygon
-          points="48,78 24,56 76,48 100,70"
-          fill="#FDBA74"
-          stroke="#C2410C"
-          strokeWidth="2"
-        />
-        <polygon
-          points="152,78 176,56 124,48 100,70"
-          fill="#FB923C"
-          stroke="#C2410C"
-          strokeWidth="2"
-        />
-
-        {/* Box inside void */}
-        <polygon points="48,78 100,66 152,78 100,92" fill="#431407" />
-
-        {/* Box front left & right walls */}
-        <polygon
-          points="48,78 100,92 100,152 48,136"
-          fill="#FED7AA"
-          stroke="#C2410C"
-          strokeWidth="2"
-        />
-        <polygon
-          points="152,78 100,92 100,152 152,136"
-          fill="#FDBA74"
-          stroke="#C2410C"
-          strokeWidth="2"
-        />
-
-        {/* Label on box */}
-        <polygon points="62,102 90,110 90,126 62,118" fill="#FFFFFF" />
-        <text
-          x="76"
-          y="116"
-          textAnchor="middle"
-          fill="#FF4B1F"
-          fontSize="7"
-          fontWeight="800"
-          transform="rotate(14 76 116)"
-        >
-          0% FOOD
-        </text>
       </svg>
     </div>
   );
@@ -75,7 +58,7 @@ function AnimatedEmptyBox({ opened }: { opened: boolean }) {
 export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
   const { getOrderById, navigate } = useDopomomo();
   const order = getOrderById(orderId);
-  const [boxTapped, setBoxTapped] = useState(true);
+  const [sealActive, setSealActive] = useState(true);
 
   if (!order) {
     return (
@@ -84,9 +67,9 @@ export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
-          Play Again
+          Browse Restaurants
         </button>
       </div>
     );
@@ -101,39 +84,40 @@ export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
         className="bg-white rounded-3xl border border-stone-200/80 shadow-xl p-6 sm:p-10 text-center space-y-6"
       >
         <motion.div
-          animate={{ y: [0, -6, 0] }}
+          animate={{ y: [0, -5, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
         >
           <button
             type="button"
-            onClick={() => setBoxTapped((b) => !b)}
-            aria-label="Inspect empty delivery box"
+            onClick={() => setSealActive((b) => !b)}
+            aria-label="Toggle delivery celebration emblem"
             className="cursor-pointer focus:outline-none"
           >
-            <AnimatedEmptyBox opened={boxTapped} />
+            <DeliveredSeal active={sealActive} />
           </button>
         </motion.div>
 
         <div className="space-y-2">
-          <p className="text-xs font-mono font-bold tracking-wider text-[#FF4B1F]">
-            DELIVERY COMPLETED
+          <p className="text-xs font-mono font-bold tracking-wider text-[#15803D] inline-flex items-center gap-1.5">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>DELIVERY COMPLETED</span>
           </p>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-stone-900 text-balance">
-            Congratulations! You successfully received absolutely nothing.
+            Order Delivered!
           </h1>
           <p className="text-sm text-stone-600 max-w-md mx-auto">
-            {order.partnerName} safely evaporated your imaginary order into the culinary ether.
+            Your order from {order.restaurantName} arrived fresh via {order.partnerName}. Enjoy your meal!
           </p>
         </div>
 
         {/* Receipt Summary */}
-        <div className="bg-[#FCFAF7] rounded-2xl border border-stone-200/80 p-5 text-left space-y-3">
+        <div className="bg-[#F8FAF8] rounded-2xl border border-stone-200/80 p-5 text-left space-y-3">
           <div className="flex items-center justify-between text-xs text-stone-500 border-b border-stone-200 pb-2">
             <span className="font-mono font-semibold text-stone-800">
               Order ID: {order.id}
             </span>
             <span className="font-mono tabular-nums">
-              Duration: {order.durationSeconds}s simulated
+              Delivery time: {order.durationSeconds}s
             </span>
           </div>
 
@@ -151,9 +135,9 @@ export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
           </div>
 
           <div className="pt-2 border-t border-stone-200 flex items-center justify-between font-bold text-base text-stone-900">
-            <span>Credits Spent</span>
-            <span className="font-mono tabular-nums text-[#FF4B1F]">
-              ₹{order.totals.total} DOPOMOMO Credits
+            <span>Amount Paid</span>
+            <span className="font-mono tabular-nums text-[#15803D]">
+              ₹{order.totals.total}
             </span>
           </div>
         </div>
@@ -162,17 +146,17 @@ export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
           <button
             type="button"
             onClick={() => navigate('/restaurants')}
-            className="flex-1 h-12 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+            className="flex-1 h-12 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
-            <span>PLAY AGAIN</span>
+            <span>ORDER AGAIN</span>
           </button>
           <button
             type="button"
             onClick={() => navigate('/achievements')}
             className="h-12 px-5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Award className="w-4 h-4 text-amber-500" />
+            <Award className="w-4 h-4 text-[#15803D]" />
             <span>Achievements</span>
           </button>
           <button
@@ -186,8 +170,8 @@ export function DeliveryCompletionPage({ orderId }: { orderId: string }) {
         </div>
 
         <p className="text-xs text-stone-400 inline-flex items-center gap-1 justify-center">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Zero real calories gained. Maximum dopamine achieved.</span>
+          <Sparkles className="w-3.5 h-3.5 text-[#15803D]" />
+          <span>Delivered fresh and sealed with DOPOMOMO Care.</span>
         </p>
       </motion.div>
     </div>

@@ -41,7 +41,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
         <button
           type="button"
           onClick={() => navigate('/restaurants')}
-          className="px-4 py-2 rounded-lg bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
           Back to Restaurants
         </button>
@@ -68,7 +68,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
       {/* Restaurant Hero Card */}
       <div className="bg-white rounded-2xl border border-stone-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch shadow-sm">
         <div className="md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[240px] bg-stone-100">
-          <FoodVisual visualKey={restaurant.visualKey} alt={restaurant.name} />
+          <FoodVisual imageUrl={restaurant.imageUrl} alt={restaurant.name} />
         </div>
         <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-4">
           <div className="space-y-2">
@@ -95,7 +95,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
               {restaurant.rating.toFixed(1)} ({restaurant.ratingCount.toLocaleString('en-IN')}+)
             </span>
             <span className="inline-flex items-center gap-1.5 text-stone-700 tabular-nums">
-              <Clock className="w-4 h-4 text-[#FF4B1F]" />
+              <Clock className="w-4 h-4 text-[#15803D]" />
               {restaurant.deliveryTimeMinutes} mins
             </span>
             <span className="text-stone-700 tabular-nums">
@@ -109,7 +109,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
           </div>
 
           {restaurant.discountBadge && (
-            <div className="bg-orange-50 border border-orange-200/70 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#C2410C]">
+            <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#166534]">
               Featured Offer: {restaurant.discountBadge} · Stackable with DOPOMO50 in Cart
             </div>
           )}
@@ -129,7 +129,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
               value={menuSearch}
               onChange={(e) => setMenuSearch(e.target.value)}
               placeholder="Search in menu..."
-              className="h-9 pl-9 pr-3 text-sm bg-white border border-stone-200 rounded-lg focus:outline-none focus:border-[#FF4B1F]"
+              className="h-9 pl-9 pr-3 text-sm bg-white border border-stone-200 rounded-lg focus:outline-none focus:border-[#15803D]"
             />
           </div>
           {!restaurant.isPureVeg && (
@@ -162,7 +162,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
                   <div className="flex items-center gap-2">
                     <VegBadge isVeg={item.isVeg} />
                     {item.isBestseller && (
-                      <span className="text-xs font-semibold text-[#FF4B1F]">
+                      <span className="text-xs font-semibold text-[#15803D]">
                         Bestseller
                       </span>
                     )}
@@ -170,7 +170,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
                   <button
                     type="button"
                     onClick={() => setActiveFoodModal({ restaurant, item })}
-                    className="text-left mt-1 font-display font-bold text-base text-stone-900 hover:text-[#FF4B1F] transition-colors cursor-pointer"
+                    className="text-left mt-1 font-display font-bold text-base text-stone-900 hover:text-[#15803D] transition-colors cursor-pointer"
                   >
                     {item.name}
                   </button>
@@ -199,7 +199,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
                   onClick={() => setActiveFoodModal({ restaurant, item })}
                   className="w-32 h-24 rounded-xl overflow-hidden bg-stone-100 cursor-pointer"
                 >
-                  <FoodVisual visualKey={item.visualKey} alt={item.name} />
+                  <FoodVisual imageUrl={item.imageUrl} alt={item.name} />
                 </button>
                 <button
                   type="button"
@@ -210,7 +210,7 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
                     }
                   }}
                   aria-label={`Add ${item.name} to cart`}
-                  className="w-full h-9 rounded-lg border border-[#FF4B1F] bg-orange-50 hover:bg-[#FF4B1F] hover:text-white text-[#FF4B1F] text-xs font-bold transition-colors cursor-pointer"
+                  className="w-full h-9 rounded-lg border border-[#15803D] bg-emerald-50 hover:bg-[#15803D] hover:text-white text-[#15803D] text-xs font-bold transition-colors cursor-pointer"
                 >
                   {qtyInCart > 0 ? `ADD (${qtyInCart})` : 'ADD +'}
                 </button>
@@ -229,17 +229,17 @@ export function RestaurantDetailPage({ restaurantId }: { restaurantId: string })
                 {cart.reduce((s, c) => s + c.quantity, 0)} items
               </span>
               <span className="mx-2 text-stone-400">·</span>
-              <span className="font-mono tabular-nums font-bold text-amber-300">
+              <span className="font-mono tabular-nums font-bold text-emerald-300">
                 ₹{cartTotals.total}
               </span>
               <span className="hidden sm:inline text-stone-300 ml-2 text-xs">
-                (incl. taxes & fees)
+                (incl. taxes &amp; fees)
               </span>
             </div>
             <button
               type="button"
               onClick={() => setCartDrawerOpen(true)}
-              className="px-4 py-2 rounded-lg bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>View Cart</span>

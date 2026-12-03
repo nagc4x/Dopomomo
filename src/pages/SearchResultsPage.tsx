@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search, Trash2 } from 'lucide-react';
 import { useDopomomo } from '../context/DopomomoContext';
-import { searchCatalog } from '../shared/catalog';
+import {
+  TOTAL_DISH_COUNT,
+  TOTAL_RESTAURANT_COUNT,
+  searchCatalog,
+} from '../shared/catalog';
 import { FoodVisual, VegBadge } from '../components/FoodVisual';
 import { RestaurantCard } from '../components/RestaurantCard';
 
@@ -61,12 +65,12 @@ export function SearchResultsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search restaurants, dishes, cuisines..."
-              className="w-full h-11 pl-10 pr-4 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#FF4B1F]"
+              className="w-full h-11 pl-10 pr-4 bg-stone-50 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-[#15803D]"
             />
           </div>
           <button
             type="submit"
-            className="px-5 h-11 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-sm font-semibold cursor-pointer"
+            className="px-5 h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
           >
             Search
           </button>
@@ -111,7 +115,7 @@ export function SearchResultsPage() {
                 key={term}
                 type="button"
                 onClick={() => setQuery(term)}
-                className="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-orange-50 text-xs text-stone-700 cursor-pointer"
+                className="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-emerald-50 text-xs text-stone-700 cursor-pointer"
               >
                 {term}
               </button>
@@ -132,19 +136,19 @@ export function SearchResultsPage() {
       {!query.trim() ? (
         <div className="bg-white rounded-2xl border border-stone-200/80 p-10 text-center space-y-3">
           <h2 className="font-display font-bold text-xl text-stone-900">
-            What sounds good in your dreams?
+            What are you in the mood to eat?
           </h2>
           <p className="text-sm text-stone-500">
-            Search across all 25 restaurants and 200+ dishes above, or try one of these cravings:
+            Search across all {TOTAL_RESTAURANT_COUNT} restaurants and {TOTAL_DISH_COUNT} dishes above, or try one of these popular picks:
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {['Margherita', 'Biryani', 'Burger', 'Ramen', 'Dosa', 'Lava Cake'].map(
+            {['Steamed Momos', 'Margherita', 'Biryani', 'Burger', 'Ramen', 'Dosa'].map(
               (term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="px-3.5 py-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-[#C2410C] text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#166534] text-xs font-semibold cursor-pointer"
                 >
                   {term}
                 </button>
@@ -155,15 +159,15 @@ export function SearchResultsPage() {
       ) : !hasAnyResults ? (
         <div className="bg-white rounded-2xl border border-stone-200/80 p-12 text-center space-y-3">
           <h2 className="font-display font-bold text-2xl text-stone-900">
-            Not even our imagination sells "{query}"
+            No dishes or kitchens found for &ldquo;{query}&rdquo;
           </h2>
           <p className="text-sm text-stone-500 max-w-md mx-auto">
-            Even in a fictional delivery universe, that dish couldn't be found. Try searching for Pizza, Burgers, Biryani, or Dosa.
+            We couldn&apos;t find a match for that search. Try searching for Pizza, Burgers, Biryani, or Dosa.
           </p>
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="px-4 py-2 rounded-lg bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
           >
             Clear Search
           </button>
@@ -219,14 +223,14 @@ export function SearchResultsPage() {
                       </div>
                       <div className="w-28 shrink-0 flex flex-col items-center justify-between gap-2">
                         <div className="w-28 h-20 rounded-xl overflow-hidden bg-stone-100">
-                          <FoodVisual visualKey={item.visualKey} alt={item.name} />
+                          <FoodVisual imageUrl={item.imageUrl} alt={item.name} />
                         </div>
                         <button
                           type="button"
                           onClick={() => setActiveFoodModal({ restaurant, item })}
-                          className="w-full h-8 rounded-lg bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-xs font-semibold cursor-pointer"
+                          className="w-full h-8 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold cursor-pointer"
                         >
-                          Customize & Add
+                          Customize &amp; Add
                         </button>
                       </div>
                     </div>

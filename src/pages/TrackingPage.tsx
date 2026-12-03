@@ -52,7 +52,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
     return () => window.clearInterval(interval);
   }, [order, speedMultiplier]);
 
-  // Cycle funny twist messages during the second half of the trip
+  // Cycle live route updates during the second half of the trip
   useEffect(() => {
     if (progress < 0.45 || progress >= 1) return;
     const t = window.setInterval(() => {
@@ -75,18 +75,18 @@ export function TrackingPage({ orderId }: { orderId: string }) {
         soundEngine.play('partnerAssigned');
         pushNotification(
           'Delivery Partner Assigned',
-          `${order.partnerName} accepted your imaginary mission.`,
+          `${order.partnerName} has arrived at ${order.restaurantName} for pickup.`,
           order.id
         );
       } else if (currentStage.id === 'preparing') {
         pushNotification(
-          'Chefs Are Imagining',
-          `${order.restaurantName} is passionately dreaming up your order.`,
+          'Kitchen Preparing Your Order',
+          `${order.restaurantName} is freshly cooking and packing your dishes.`,
           order.id
         );
       } else if (currentStage.id === 'on_the_way') {
         pushNotification(
-          'Unexpected Journey',
+          'Out for Delivery',
           TWIST_MESSAGES[0],
           order.id
         );
@@ -94,8 +94,8 @@ export function TrackingPage({ orderId }: { orderId: string }) {
         completedRef.current = true;
         soundEngine.play('delivered');
         pushNotification(
-          'Your food has officially disappeared!',
-          'Congratulations! You successfully received absolutely nothing.',
+          'Order Delivered!',
+          `${order.partnerName} delivered your meal from ${order.restaurantName}. Enjoy!`,
           order.id
         );
         completeOrderDelivery(order.id).then(() => {
@@ -116,7 +116,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
         <button
           type="button"
           onClick={() => navigate('/orders')}
-          className="px-5 py-2.5 rounded-xl bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
           Go to Order History
         </button>
@@ -135,7 +135,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
       {/* Header Status */}
       <div className="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#FF4B1F]">
+          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#15803D]">
             <span>ORDER {order.id}</span>
             <span aria-hidden="true">·</span>
             <span>{order.restaurantName}</span>
@@ -144,14 +144,14 @@ export function TrackingPage({ orderId }: { orderId: string }) {
             {currentStage.label}
           </h1>
           <p className="text-sm text-stone-600 flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#FF8F1F] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#16A34A] shrink-0" />
             <span>{activeTwist}</span>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="px-4 py-2 rounded-xl bg-stone-900 text-white text-center">
-            <p className="text-[11px] text-stone-300">Imaginary ETA</p>
+            <p className="text-[11px] text-stone-300">Live ETA</p>
             <p className="font-mono tabular-nums font-bold text-lg">
               {progress >= 1 ? '0 mins' : `${etaMinutes} mins`}
             </p>
@@ -179,8 +179,8 @@ export function TrackingPage({ orderId }: { orderId: string }) {
             onClick={() => setProgress(1)}
             className="px-3.5 py-2 rounded-xl border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-stone-700 inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <FastForward className="w-3.5 h-3.5 text-[#FF4B1F]" />
-            <span>Skip to Reveal</span>
+            <FastForward className="w-3.5 h-3.5 text-[#15803D]" />
+            <span>Fast-Forward Delivery</span>
           </button>
         </div>
       </div>
@@ -197,12 +197,12 @@ export function TrackingPage({ orderId }: { orderId: string }) {
             partnerName={order.partnerName}
           />
 
-          {/* Dynamic Humorous Commentary Banner */}
-          <div className="bg-orange-50 border border-orange-200/80 rounded-2xl p-4 flex items-center gap-3">
-            <Truck className="w-5 h-5 text-[#FF4B1F] shrink-0" />
+          {/* Live Delivery Status Banner */}
+          <div className="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 flex items-center gap-3">
+            <Truck className="w-5 h-5 text-[#15803D] shrink-0" />
             <div className="text-sm">
               <p className="font-semibold text-stone-900">
-                Live Dispatch Commentary
+                Live Delivery Updates
               </p>
               <p className="text-stone-700 mt-0.5">{activeTwist}</p>
             </div>
@@ -224,7 +224,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
                     <span
                       className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
                         isDone
-                          ? 'bg-[#FF4B1F] text-white'
+                          ? 'bg-[#15803D] text-white'
                           : 'bg-stone-100 text-stone-400'
                       }`}
                     >
@@ -234,7 +234,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
                       <p
                         className={`text-sm font-semibold ${
                           isCurrent
-                            ? 'text-[#FF4B1F]'
+                            ? 'text-[#15803D]'
                             : isDone
                             ? 'text-stone-900'
                             : 'text-stone-400'
@@ -254,7 +254,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
 
           <div className="bg-white rounded-2xl border border-stone-200/80 p-5 space-y-2 text-sm">
             <h3 className="font-display font-bold text-base text-stone-900">
-              Items in This Illusion
+              Order Items
             </h3>
             {order.items.map((item) => (
               <div key={item.cartItemId} className="flex justify-between text-stone-600">
@@ -267,7 +267,7 @@ export function TrackingPage({ orderId }: { orderId: string }) {
               </div>
             ))}
             <div className="pt-2 border-t border-stone-100 flex justify-between font-bold text-stone-900">
-              <span>Credits Paid</span>
+              <span>Total Paid</span>
               <span className="font-mono tabular-nums">₹{order.totals.total}</span>
             </div>
           </div>

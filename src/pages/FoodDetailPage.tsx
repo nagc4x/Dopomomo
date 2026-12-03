@@ -21,7 +21,7 @@ export function FoodDetailPage({
         <button
           type="button"
           onClick={() => navigate('/restaurants')}
-          className="px-4 py-2 rounded-lg bg-[#FF4B1F] text-white text-sm font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold cursor-pointer"
         >
           Browse Restaurants
         </button>

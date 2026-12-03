@@ -4,7 +4,6 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import {
   createInitialStats,
-  DAILY_BONUS_CREDITS,
   evaluateOrderGamification,
   STARTING_CREDITS,
 } from '../shared/gamification';
@@ -41,7 +40,7 @@ db.exec(`
     password_hash TEXT NOT NULL,
     phone TEXT NOT NULL DEFAULT '',
     favorite_cuisine TEXT NOT NULL DEFAULT 'Pizza',
-    wallet_balance INTEGER NOT NULL DEFAULT 5000,
+    wallet_balance INTEGER NOT NULL DEFAULT 10000,
     last_daily_bonus_date TEXT,
     stats_json TEXT NOT NULL,
     created_at TEXT NOT NULL
@@ -145,7 +144,7 @@ export function createUserAccount(input: {
     input.name.trim(),
     email,
     passwordHash,
-    '+91 90000 00000',
+    '+91 98450 12345',
     'Pizza',
     STARTING_CREDITS,
     null,
@@ -159,9 +158,9 @@ export function createUserAccount(input: {
   ).run(
     `addr_${crypto.randomUUID()}`,
     userId,
-    'Dream Loft',
-    '42 Imaginary Boulevard, 100ft Rd',
-    'Opposite Cloud Kitchen Nine',
+    'Home',
+    '42, 100 Feet Road, Indiranagar',
+    'Near CMH Road Metro Station',
     'Bengaluru',
     460,
     260
@@ -175,7 +174,7 @@ export function createUserAccount(input: {
     userId,
     'credit',
     STARTING_CREDITS,
-    'Welcome Bonus — Free DOPOMOMO Credits',
+    'DOPOMOMO Wallet Balance Added',
     now
   );
 
@@ -353,39 +352,10 @@ export function claimDailyBonus(userId: string): {
 } {
   const profile = getUserProfileById(userId);
   if (!profile) throw new Error('User not found.');
-
-  const today = new Date().toISOString().slice(0, 10);
-  if (profile.lastDailyBonusDate === today) {
-    return {
-      profile,
-      claimed: false,
-      message: 'Daily bonus already claimed today. Come back tomorrow for more imaginary wealth!',
-    };
-  }
-
-  const now = new Date().toISOString();
-  const nextBalance = profile.walletBalance + DAILY_BONUS_CREDITS;
-  db.prepare(
-    'UPDATE users SET wallet_balance = ?, last_daily_bonus_date = ? WHERE id = ?'
-  ).run(nextBalance, today, userId);
-
-  db.prepare(
-    `INSERT INTO wallet_transactions (id, user_id, type, amount, description, created_at)
-     VALUES (?, ?, ?, ?, ?, ?)`
-  ).run(
-    `tx_${crypto.randomUUID()}`,
-    userId,
-    'credit',
-    DAILY_BONUS_CREDITS,
-    'Daily Daydreamer Bonus Credits',
-    now
-  );
-
-  const updated = getUserProfileById(userId)!;
   return {
-    profile: updated,
-    claimed: true,
-    message: `+${DAILY_BONUS_CREDITS} DOPOMOMO Credits added to your wallet!`,
+    profile,
+    claimed: false,
+    message: 'Your DOPOMOMO Wallet allowance is capped at ₹10,000.',
   };
 }
 
@@ -403,7 +373,7 @@ export function resetWalletCredits(userId: string): UserProfile {
     userId,
     'credit',
     STARTING_CREDITS,
-    'Game Wallet Balance Reset to 5,000 Credits',
+    'Wallet Balance Reset to ₹10,000',
     now
   );
   return getUserProfileById(userId)!;
@@ -445,7 +415,6 @@ export function placeServerOrder(
     }
     const qty = Math.max(1, Math.min(50, Math.floor(reqItem.quantity)));
     const safeCustomizations = (reqItem.selectedCustomizations || []).map((c) => {
-      // Match option priceDelta against catalog so client cannot tamper prices
       let verifiedDelta = 0;
       for (const grp of found.item.customizations) {
         const opt = grp.options.find((o) => o.label === c.optionLabel);
@@ -473,6 +442,7 @@ export function placeServerOrder(
       isVeg: found.item.isVeg,
       category: found.item.category,
       visualKey: found.item.visualKey,
+      imageUrl: found.item.imageUrl,
       selectedCustomizations: safeCustomizations,
     };
   });
@@ -485,7 +455,7 @@ export function placeServerOrder(
 
   if (payload.paymentMethod === 'wallet' && profile.walletBalance < totals.total) {
     throw new Error(
-      `Insufficient DOPOMOMO Credits (need ₹${totals.total}, have ₹${profile.walletBalance}). Reset your wallet or pick another fictional method.`
+      `Insufficient wallet balance (need ₹${totals.total}, have ₹${profile.walletBalance}). Reset your wallet to ₹10,000 or choose another payment method.`
     );
   }
 
@@ -524,7 +494,7 @@ export function placeServerOrder(
       userId,
       'debit',
       totals.total,
-      `Imaginary Order ${orderId} at ${restaurant.name}`,
+      `Order ${orderId} at ${restaurant.name}`,
       now
     );
   }
@@ -535,21 +505,6 @@ export function placeServerOrder(
     order,
     now
   );
-
-  if (gamification.bonusCreditsEarned > 0) {
-    nextBalance += gamification.bonusCreditsEarned;
-    db.prepare(
-      `INSERT INTO wallet_transactions (id, user_id, type, amount, description, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    ).run(
-      `tx_${crypto.randomUUID()}`,
-      userId,
-      'credit',
-      gamification.bonusCreditsEarned,
-      `Achievement Bonus (${gamification.newlyUnlocked.map((a) => a.title).join(', ')})`,
-      now
-    );
-  }
 
   for (const ach of gamification.newlyUnlocked) {
     db.prepare(

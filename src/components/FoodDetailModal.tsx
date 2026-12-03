@@ -78,7 +78,7 @@ export function FoodCustomizationContent({
   return (
     <div className="space-y-5">
       <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-stone-100">
-        <FoodVisual visualKey={item.visualKey} alt={item.name} />
+        <FoodVisual imageUrl={item.imageUrl} alt={item.name} />
       </div>
 
       <div>
@@ -86,11 +86,11 @@ export function FoodCustomizationContent({
           <div className="flex items-center gap-2">
             <VegBadge isVeg={item.isVeg} />
             <span className="text-xs text-stone-500">
-              {item.category} · {item.prepMinutes} mins imaginary prep
+              {item.category} · Prepared fresh in {item.prepMinutes} mins
             </span>
           </div>
           {item.isBestseller && (
-            <span className="text-xs font-semibold text-[#FF4B1F]">
+            <span className="text-xs font-semibold text-[#15803D]">
               Bestseller
             </span>
           )}
@@ -100,9 +100,6 @@ export function FoodCustomizationContent({
         </h3>
         <p className="text-sm text-stone-600 mt-1 leading-relaxed">
           {item.description}
-        </p>
-        <p className="text-xs text-stone-400 mt-1.5">
-          0 real calories · Guaranteed 100% imaginary satisfaction
         </p>
       </div>
 
@@ -145,7 +142,7 @@ export function FoodCustomizationContent({
                             }));
                           }
                         }}
-                        className="accent-[#FF4B1F] w-4 h-4"
+                        className="accent-[#15803D] w-4 h-4"
                       />
                       <span>{opt.label}</span>
                     </span>
@@ -161,25 +158,25 @@ export function FoodCustomizationContent({
       </div>
 
       {conflictRestaurant && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-sm space-y-2">
-          <p className="font-semibold text-amber-900">
+        <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-sm space-y-2">
+          <p className="font-semibold text-emerald-950">
             Replace items from {conflictRestaurant}?
           </p>
-          <p className="text-xs text-amber-800">
+          <p className="text-xs text-emerald-900">
             Your cart currently has items from {conflictRestaurant}. Would you like to clear it and add from {restaurant.name}?
           </p>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => handleAdd(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-[#FF4B1F] text-white text-xs font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-[#15803D] text-white text-xs font-semibold cursor-pointer"
             >
               Yes, Replace Cart
             </button>
             <button
               type="button"
               onClick={() => setConflictRestaurant(null)}
-              className="px-3.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs font-semibold cursor-pointer"
             >
               Keep Existing
             </button>
@@ -193,7 +190,7 @@ export function FoodCustomizationContent({
             type="button"
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="w-10 h-full inline-flex items-center justify-center text-stone-700 hover:text-[#FF4B1F] cursor-pointer"
+            className="w-10 h-full inline-flex items-center justify-center text-stone-700 hover:text-[#15803D] cursor-pointer"
           >
             <Minus className="w-4 h-4" />
           </button>
@@ -204,7 +201,7 @@ export function FoodCustomizationContent({
             type="button"
             onClick={() => setQuantity((q) => q + 1)}
             aria-label="Increase quantity"
-            className="w-10 h-full inline-flex items-center justify-center text-stone-700 hover:text-[#FF4B1F] cursor-pointer"
+            className="w-10 h-full inline-flex items-center justify-center text-stone-700 hover:text-[#15803D] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -213,7 +210,7 @@ export function FoodCustomizationContent({
         <button
           type="button"
           onClick={() => handleAdd(false)}
-          className="flex-1 h-11 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+          className="flex-1 h-11 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Add to Cart</span>
           <span className="font-mono tabular-nums">· ₹{totalPrice}</span>
@@ -228,7 +225,7 @@ export function FoodCustomizationContent({
               onClose();
               navigate(`/food/${restaurant.id}/${item.id}`);
             }}
-            className="text-xs font-medium text-stone-500 hover:text-[#FF4B1F] underline cursor-pointer"
+            className="text-xs font-medium text-stone-500 hover:text-[#15803D] underline cursor-pointer"
           >
             Open full dish page
           </button>

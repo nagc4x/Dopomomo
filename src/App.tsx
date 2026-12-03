@@ -64,7 +64,7 @@ function AchievementBanner() {
               dismissBannerAchievements();
               navigate('/achievements');
             }}
-            className="text-xs text-[#FF8F1F] hover:underline mt-1 cursor-pointer"
+            className="text-xs text-emerald-400 hover:underline mt-1 cursor-pointer"
           >
             View all achievements
           </button>
@@ -139,7 +139,7 @@ function DopomomoRouter() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCFAF7] text-[#181411]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAF8] text-[#181411]">
       <Navbar />
       <main className="flex-1">{page}</main>
       <Footer />

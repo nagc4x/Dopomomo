@@ -2,7 +2,13 @@ import React, { useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Search, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useDopomomo } from '../context/DopomomoContext';
-import { FOOD_CATEGORIES, RESTAURANTS } from '../shared/catalog';
+import {
+  FOOD_CATEGORIES,
+  HERO_IMAGE_URL,
+  RESTAURANTS,
+  TOTAL_DISH_COUNT,
+  TOTAL_RESTAURANT_COUNT,
+} from '../shared/catalog';
 import { AVAILABLE_COUPONS } from '../shared/pricing';
 import { FoodVisual } from '../components/FoodVisual';
 import { RestaurantCard } from '../components/RestaurantCard';
@@ -37,11 +43,11 @@ export function HomePage() {
   return (
     <div className="space-y-14 pb-8">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF6EE] via-[#FCFAF7] to-[#FFEFE4] border-b border-stone-200/70">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#ECFDF5] via-[#F8FAF8] to-[#E6F7EE] border-b border-stone-200/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <p className="text-xs sm:text-sm font-semibold text-[#C2410C] tracking-tight">
-              An imaginary food delivery experience. No real orders or payments.
+            <p className="text-xs sm:text-sm font-semibold text-[#15803D] tracking-tight">
+              Fresh from Bengaluru&apos;s favorite kitchens, delivered hot to your door.
             </p>
 
             <div className="space-y-3">
@@ -49,7 +55,7 @@ export function HomePage() {
                 What are you craving today?
               </h1>
               <p className="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed">
-                Your favorite food is just a few clicks away. What happens after that? Well...
+                Handpicked neighborhood restaurants, freshly prepared dishes, and lightning-fast doorstep delivery.
               </p>
             </div>
 
@@ -68,12 +74,12 @@ export function HomePage() {
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
                   placeholder="Search biryani, margherita, burger..."
-                  className="w-full h-12 pl-10 pr-4 bg-white border border-stone-200 rounded-xl text-sm text-stone-900 placeholder:text-stone-400 shadow-sm focus:outline-none focus:border-[#FF4B1F]"
+                  className="w-full h-12 pl-10 pr-4 bg-white border border-stone-200 rounded-xl text-sm text-stone-900 placeholder:text-stone-400 shadow-sm focus:outline-none focus:border-[#15803D]"
                 />
               </div>
               <button
                 type="submit"
-                className="h-12 px-6 rounded-xl bg-[#FF4B1F] hover:bg-[#E63B11] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-sm transition-colors cursor-pointer"
+                className="h-12 px-6 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-sm transition-colors cursor-pointer"
               >
                 <span>Explore Food</span>
                 <ArrowRight className="w-4 h-4" />
@@ -81,11 +87,11 @@ export function HomePage() {
             </form>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:gap-6 pt-1 text-xs sm:text-sm text-stone-600 tabular-nums">
-              <span>25 Fictional Restaurants</span>
+              <span>{TOTAL_RESTAURANT_COUNT} Top Restaurants</span>
               <span className="hidden sm:inline" aria-hidden="true">·</span>
-              <span>200+ Imaginary Dishes</span>
+              <span>{TOTAL_DISH_COUNT} Fresh Dishes</span>
               <span className="hidden sm:inline" aria-hidden="true">·</span>
-              <span>5,000 Free Credits</span>
+              <span>₹10,000 Wallet Balance</span>
             </div>
           </div>
 
@@ -97,15 +103,15 @@ export function HomePage() {
               className="relative h-64 sm:h-80 lg:h-full min-h-[320px] rounded-2xl overflow-hidden shadow-lg border border-stone-200/80"
             >
               <FoodVisual
-                visualKey="photo_hero"
-                alt="DOPOMOMO gourmet feast featuring wood-fired pizza, brioche cheeseburger, saffron biryani, and iced tea"
+                imageUrl={HERO_IMAGE_URL}
+                alt="DOPOMOMO curated dining table featuring wood-fired pizza, burger, saffron biryani, and dessert"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-5 text-white">
                 <p className="font-display font-bold text-lg">
-                  Order it. Pay for it. Dream about it.
+                  Hot, Fresh &amp; Delivered Fast.
                 </p>
                 <p className="text-xs text-stone-200 mt-0.5">
-                  Use code <span className="font-mono font-bold text-amber-300">DOPOMO50</span> for 50% off fictional cravings.
+                  Use code <span className="font-mono font-bold text-emerald-300">DOPOMO50</span> for 50% off your order.
                 </p>
               </div>
             </motion.div>
@@ -121,7 +127,7 @@ export function HomePage() {
               Browse by Craving
             </h2>
             <p className="text-sm text-stone-500 mt-0.5">
-              11 imaginary categories ready for zero-calorie browsing
+              11 signature cuisines and comfort categories ready to order
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -159,13 +165,13 @@ export function HomePage() {
             >
               <div className="aspect-[4/3] w-full overflow-hidden bg-stone-100">
                 <FoodVisual
-                  visualKey={cat.visualKey}
+                  imageUrl={cat.imageUrl}
                   alt={cat.name}
                   className="group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <div className="p-3">
-                <p className="font-display font-bold text-sm text-stone-900 group-hover:text-[#FF4B1F] transition-colors">
+                <p className="font-display font-bold text-sm text-stone-900 group-hover:text-[#15803D] transition-colors">
                   {cat.name}
                 </p>
                 <p className="text-xs text-stone-500 truncate mt-0.5">
@@ -182,10 +188,10 @@ export function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-stone-900">
-              Top Imaginary Kitchens Near You
+              Top Kitchens Near You
             </h2>
             <p className="text-sm text-stone-500 mt-1">
-              Curated fictional spots delivering peak anticipation
+              Most-loved neighborhood spots delivering right now
             </p>
           </div>
           <button
@@ -193,8 +199,8 @@ export function HomePage() {
             onClick={() => navigate('/restaurants')}
             className="px-4 py-2 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-sm font-semibold text-stone-800 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
-            <span>View all 25 restaurants</span>
-            <ArrowRight className="w-4 h-4 text-[#FF4B1F]" />
+            <span>View all {TOTAL_RESTAURANT_COUNT} restaurants</span>
+            <ArrowRight className="w-4 h-4 text-[#15803D]" />
           </button>
         </div>
 
@@ -215,16 +221,16 @@ export function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-display font-bold text-2xl">
-                Simulated Offers & Promo Codes
+                Featured Offers &amp; Promo Codes
               </h2>
               <p className="text-sm text-stone-300 mt-1">
-                Save fictional DOPOMOMO Credits in your cart before our couriers vanish into another dimension.
+                Apply exclusive promo codes at checkout to save instantly on your favorite meals.
               </p>
             </div>
             <button
               type="button"
               onClick={() => navigate('/restaurants?offers=1')}
-              className="px-4 py-2 rounded-lg bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-sm font-semibold whitespace-nowrap cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold whitespace-nowrap cursor-pointer"
             >
               Browse Offer Restaurants
             </button>
@@ -237,7 +243,7 @@ export function HomePage() {
                 className="bg-stone-800/90 border border-stone-700 rounded-xl p-4 flex flex-col justify-between gap-3"
               >
                 <div>
-                  <p className="font-mono font-bold text-amber-300 text-sm">
+                  <p className="font-mono font-bold text-emerald-300 text-sm">
                     {coupon.code}
                   </p>
                   <p className="font-semibold text-sm text-white mt-1">
@@ -254,7 +260,7 @@ export function HomePage() {
                     setCopiedCode(coupon.code);
                     setTimeout(() => setCopiedCode(null), 2000);
                   }}
-                  className="text-left text-xs font-semibold text-[#FF8F1F] hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                  className="text-left text-xs font-semibold text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>

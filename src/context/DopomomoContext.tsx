@@ -13,7 +13,6 @@ import {
 import {
   ACHIEVEMENTS,
   createInitialStats,
-  DAILY_BONUS_CREDITS,
   evaluateOrderGamification,
   STARTING_CREDITS,
 } from '../shared/gamification';
@@ -36,20 +35,20 @@ import {
 import { api } from '../utils/api';
 import { soundEngine } from '../utils/sound';
 
-const GUEST_STORAGE_KEY = 'dopomomo_guest_profile_v1';
-const CART_STORAGE_KEY = 'dopomomo_cart_v1';
+const GUEST_STORAGE_KEY = 'dopomomo_guest_profile_v2';
+const CART_STORAGE_KEY = 'dopomomo_cart_v2';
 const COUPON_STORAGE_KEY = 'dopomomo_coupon_v1';
 const SETTINGS_STORAGE_KEY = 'dopomomo_settings_v1';
 const SEARCHES_STORAGE_KEY = 'dopomomo_recent_searches_v1';
-const NOTIFICATIONS_STORAGE_KEY = 'dopomomo_notifications_v1';
+const NOTIFICATIONS_STORAGE_KEY = 'dopomomo_notifications_v2';
 const LOCATION_STORAGE_KEY = 'dopomomo_location_v1';
 
 function createDefaultGuestProfile(): UserProfile {
   return {
     id: 'guest',
-    name: 'Guest Dreamer',
+    name: 'Guest Foodie',
     email: 'guest@dopomomo.local',
-    phone: '+91 90000 12345',
+    phone: '+91 98450 12345',
     favoriteCuisine: 'Pizza',
     isGuest: true,
     walletBalance: STARTING_CREDITS,
@@ -57,17 +56,17 @@ function createDefaultGuestProfile(): UserProfile {
     addresses: [
       {
         id: 'guest-addr-1',
-        label: 'Dream Loft',
-        line1: '42 Cloud Nine Avenue, 100ft Rd',
-        landmark: 'Opposite Imaginary Bistro',
+        label: 'Home',
+        line1: '42, 100 Feet Road, Indiranagar',
+        landmark: 'Near CMH Road Metro Station',
         city: 'Bengaluru',
         coords: { x: 460, y: 260 },
       },
       {
         id: 'guest-addr-2',
-        label: 'Late Night Desk',
-        line1: '707 Midnight Studio, 12th Main',
-        landmark: 'Above Phantom Bakery',
+        label: 'Work',
+        line1: '707, 12th Main Road, HAL 2nd Stage',
+        landmark: 'Above Third Wave Coffee',
         city: 'Bengaluru',
         coords: { x: 410, y: 295 },
       },
@@ -80,7 +79,7 @@ function createDefaultGuestProfile(): UserProfile {
         id: 'guest-tx-init',
         type: 'credit',
         amount: STARTING_CREDITS,
-        description: 'Welcome Bonus — 5,000 Free DOPOMOMO Credits',
+        description: 'DOPOMOMO Wallet Balance Added (₹10,000)',
         createdAt: new Date().toISOString(),
       },
     ],
@@ -148,7 +147,6 @@ interface DopomomoContextValue {
   updateSoundSettings: (partial: Partial<SoundSettings>) => void;
   bannerAchievements: AchievementDefinition[];
   dismissBannerAchievements: () => void;
-  // Auth & Profile Actions
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -209,7 +207,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
       {
         id: 'notif-welcome',
         title: 'Welcome to DOPOMOMO',
-        message: '5,000 free DOPOMOMO Credits added. Order freely, receive nothing!',
+        message: '₹10,000 is ready in your DOPOMOMO Wallet. Explore menus and order now!',
         createdAt: new Date().toISOString(),
         read: false,
       },
@@ -233,7 +231,6 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
 
   const user = authUser || guestProfile;
 
-  // Persist guest & client states
   useEffect(() => {
     saveJson(GUEST_STORAGE_KEY, guestProfile);
   }, [guestProfile]);
@@ -263,7 +260,6 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
     soundEngine.updateSettings(soundSettings);
   }, [soundSettings]);
 
-  // Load authenticated session on mount
   useEffect(() => {
     let active = true;
     api
@@ -282,7 +278,6 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Browser history sync
   useEffect(() => {
     const onPop = () => {
       setCurrentPath(window.location.pathname || '/');
@@ -416,6 +411,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
             isVeg: item.isVeg,
             category: item.category,
             visualKey: item.visualKey,
+            imageUrl: item.imageUrl,
             selectedCustomizations,
           },
         ];
@@ -509,7 +505,6 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
     setBannerAchievements([]);
   }, []);
 
-  // Auth actions
   const login = useCallback(async (email: string, password: string) => {
     const res = await api.login({ email, password });
     setAuthUser(res.user);
@@ -596,42 +591,11 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
   );
 
   const claimDailyBonus = useCallback(async () => {
-    if (authUser) {
-      const res = await api.claimDailyBonus();
-      setAuthUser(res.profile);
-      if (res.claimed) soundEngine.play('payment');
-      return { claimed: res.claimed, message: res.message };
-    }
-
-    const today = new Date().toISOString().slice(0, 10);
-    if (guestProfile.lastDailyBonusDate === today) {
-      return {
-        claimed: false,
-        message: 'Daily bonus already claimed today. Come back tomorrow!',
-      };
-    }
-
-    setGuestProfile((prev) => ({
-      ...prev,
-      walletBalance: prev.walletBalance + DAILY_BONUS_CREDITS,
-      lastDailyBonusDate: today,
-      transactions: [
-        {
-          id: `guest-tx-${Date.now()}`,
-          type: 'credit',
-          amount: DAILY_BONUS_CREDITS,
-          description: 'Daily Daydreamer Bonus Credits',
-          createdAt: new Date().toISOString(),
-        },
-        ...prev.transactions,
-      ],
-    }));
-    soundEngine.play('payment');
     return {
-      claimed: true,
-      message: `+${DAILY_BONUS_CREDITS} DOPOMOMO Credits added to your wallet!`,
+      claimed: false,
+      message: 'Your DOPOMOMO Wallet allowance is fixed at ₹10,000.',
     };
-  }, [authUser, guestProfile.lastDailyBonusDate]);
+  }, []);
 
   const resetWallet = useCallback(async () => {
     if (authUser) {
@@ -646,7 +610,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
             id: `guest-tx-${Date.now()}`,
             type: 'credit',
             amount: STARTING_CREDITS,
-            description: 'Game Wallet Balance Reset to 5,000 Credits',
+            description: 'Wallet Balance Reset to ₹10,000',
             createdAt: new Date().toISOString(),
           },
           ...prev.transactions,
@@ -700,14 +664,13 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
         setTimeout(() => soundEngine.play('orderConfirmed'), 220);
         clearCart();
         pushNotification(
-          'Your order has been confirmed!',
-          `${res.order.restaurantName} is imagining your ${res.order.items[0]?.name}.`,
+          'Order Confirmed!',
+          `${res.order.restaurantName} is preparing your ${res.order.items[0]?.name}.`,
           res.order.id
         );
         return res.order;
       }
 
-      // Guest mode order placement
       const totals = calculateCartTotals(
         cart,
         cartRestaurant.deliveryFee,
@@ -718,7 +681,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
         guestProfile.walletBalance < totals.total
       ) {
         throw new Error(
-          `Insufficient DOPOMOMO Credits (need ₹${totals.total}, have ₹${guestProfile.walletBalance}). Reset your wallet or choose another fictional payment method.`
+          `Insufficient wallet balance (need ₹${totals.total}, have ₹${guestProfile.walletBalance}). Reset your wallet to ₹10,000 or choose another payment method.`
         );
       }
 
@@ -753,7 +716,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
       );
 
       setGuestProfile((prev) => {
-        let nextBalance =
+        const nextBalance =
           input.paymentMethod === 'wallet'
             ? Math.max(0, prev.walletBalance - totals.total)
             : prev.walletBalance;
@@ -764,19 +727,7 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
             id: `tx-${Date.now()}-debit`,
             type: 'debit',
             amount: totals.total,
-            description: `Imaginary Order ${orderId} at ${cartRestaurant.name}`,
-            createdAt: now,
-          });
-        }
-        if (gamification.bonusCreditsEarned > 0) {
-          nextBalance += gamification.bonusCreditsEarned;
-          newTxs.unshift({
-            id: `tx-${Date.now()}-bonus`,
-            type: 'credit',
-            amount: gamification.bonusCreditsEarned,
-            description: `Achievement Bonus (${gamification.newlyUnlocked
-              .map((a) => a.title)
-              .join(', ')})`,
+            description: `Order ${orderId} at ${cartRestaurant.name}`,
             createdAt: now,
           });
         }
@@ -799,8 +750,8 @@ export function DopomomoProvider({ children }: { children: React.ReactNode }) {
       setTimeout(() => soundEngine.play('orderConfirmed'), 220);
       clearCart();
       pushNotification(
-        'Your order has been confirmed!',
-        `${order.restaurantName} is imagining your ${order.items[0]?.name}.`,
+        'Order Confirmed!',
+        `${order.restaurantName} is preparing your ${order.items[0]?.name}.`,
         order.id
       );
       return order;

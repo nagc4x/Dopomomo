@@ -6,33 +6,33 @@ import {
   UserStats,
 } from './types';
 
-export const STARTING_CREDITS = 5000;
-export const DAILY_BONUS_CREDITS = 500;
+export const STARTING_CREDITS = 10000;
+export const DAILY_BONUS_CREDITS = 0;
 
 export const PLAYER_LEVELS: PlayerLevel[] = [
   { level: 1, title: 'Hungry Beginner', minXp: 0, nextLevelXp: 150 },
   { level: 2, title: 'Casual Craver', minXp: 150, nextLevelXp: 400 },
   { level: 3, title: 'Food Explorer', minXp: 400, nextLevelXp: 800 },
   { level: 4, title: 'Midnight Muncher', minXp: 800, nextLevelXp: 1500 },
-  { level: 5, title: 'Dopomomo Addict', minXp: 1500, nextLevelXp: 2500 },
-  { level: 6, title: 'Ultimate Food Dreamer', minXp: 2500, nextLevelXp: null },
+  { level: 5, title: 'Gourmet Regular', minXp: 1500, nextLevelXp: 2500 },
+  { level: 6, title: 'Culinary Legend', minXp: 2500, nextLevelXp: null },
 ];
 
 export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: 'first_order',
     title: 'First Order',
-    description: 'Placed your very first imaginary food order.',
+    description: 'Placed your very first food order.',
     xpReward: 100,
-    creditReward: 250,
+    creditReward: 0,
     target: 1,
   },
   {
     id: 'burger_addict',
     title: 'Burger Addict',
-    description: 'Ordered 3 or more burger creations.',
+    description: 'Ordered 3 or more gourmet burgers.',
     xpReward: 150,
-    creditReward: 300,
+    creditReward: 0,
     target: 3,
   },
   {
@@ -40,7 +40,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     title: 'Pizza Lover',
     description: 'Ordered 3 or more wood-fired pizzas.',
     xpReward: 150,
-    creditReward: 300,
+    creditReward: 0,
     target: 3,
   },
   {
@@ -48,39 +48,39 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     title: 'Midnight Craver',
     description: 'Ordered from Midnight Munchies or used MIDNIGHT20.',
     xpReward: 175,
-    creditReward: 350,
+    creditReward: 0,
     target: 1,
   },
   {
     id: 'coupon_hunter',
     title: 'Coupon Hunter',
-    description: 'Applied a promotional code to save fictional credits.',
+    description: 'Applied a promotional code to save on your bill.',
     xpReward: 120,
-    creditReward: 200,
+    creditReward: 0,
     target: 1,
   },
   {
     id: 'big_spender',
     title: 'Big Spender',
-    description: 'Placed a single order worth ₹1,000+ in fictional credits.',
+    description: 'Placed a single order worth ₹1,000 or more.',
     xpReward: 250,
-    creditReward: 500,
+    creditReward: 0,
     target: 1000,
   },
   {
     id: 'ten_orders',
     title: '10 Orders Completed',
-    description: 'Successfully received absolutely nothing 10 times.',
+    description: 'Completed 10 food deliveries.',
     xpReward: 400,
-    creditReward: 750,
+    creditReward: 0,
     target: 10,
   },
   {
     id: 'fifty_orders',
     title: '50 Orders Completed',
-    description: 'Master of imaginary culinary anticipation (50 orders).',
+    description: 'Reached 50 completed gourmet deliveries.',
     xpReward: 1000,
-    creditReward: 2000,
+    creditReward: 0,
     target: 50,
   },
   {
@@ -88,7 +88,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     title: 'Dopamine Champion',
     description: 'Unlocked at least 6 achievements or reached Level 5.',
     xpReward: 500,
-    creditReward: 1000,
+    creditReward: 0,
     target: 6,
   },
 ];
@@ -250,17 +250,13 @@ export function evaluateOrderGamification(
   );
 
   nextStats.xp += xpEarned;
-  const bonusCreditsEarned = newlyUnlocked.reduce(
-    (sum, a) => sum + a.creditReward,
-    0
-  );
 
   return {
     nextStats,
     newlyUnlocked,
     nextUnlocked,
     xpEarned,
-    bonusCreditsEarned,
+    bonusCreditsEarned: 0,
     levelAfter: getPlayerLevel(nextStats.xp),
   };
 }

@@ -192,7 +192,7 @@ async function startServer() {
       }
       const { simulatedCode } = requestPasswordResetCode(email);
       return res.json({
-        message: 'Simulated verification code generated for your DOPOMOMO account.',
+        message: 'Verification code generated for your DOPOMOMO account.',
         simulatedCode,
       });
     } catch (err) {

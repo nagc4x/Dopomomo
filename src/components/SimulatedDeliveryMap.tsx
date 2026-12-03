@@ -45,10 +45,10 @@ export function SimulatedDeliveryMap({
       <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between gap-3">
         <div>
           <h3 className="font-display font-bold text-sm text-stone-900">
-            Simulated City Map
+            Live Delivery Map
           </h3>
           <p className="text-xs text-stone-500">
-            Fictional telemetry · No real delivery partner is moving
+            Real-time courier route tracking · Indiranagar Sector
           </p>
         </div>
         <div className="flex items-center gap-1">
@@ -79,29 +79,29 @@ export function SimulatedDeliveryMap({
         </div>
       </div>
 
-      <div className="relative h-80 sm:h-96 bg-[#F2EDE4] overflow-hidden select-none">
+      <div className="relative h-80 sm:h-96 bg-[#EEF3EE] overflow-hidden select-none">
         <svg
           viewBox="0 0 600 400"
           className="w-full h-full transition-transform duration-300"
           style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
           role="img"
-          aria-label="Simulated delivery route map"
+          aria-label="Live delivery route map"
         >
           {/* Neighborhood base blocks */}
-          <rect x="0" y="0" width="600" height="400" fill="#F2EDE4" />
+          <rect x="0" y="0" width="600" height="400" fill="#EEF3EE" />
 
           {/* Parks */}
-          <rect x="40" y="30" width="120" height="80" rx="14" fill="#DCEBD4" />
-          <text x="100" y="74" textAnchor="middle" fill="#4D7C4D" fontSize="10" fontWeight="600">
-            Illusion Park
+          <rect x="40" y="30" width="120" height="80" rx="14" fill="#D1E7D1" />
+          <text x="100" y="74" textAnchor="middle" fill="#166534" fontSize="10" fontWeight="600">
+            Cubbon Park
           </text>
 
-          <rect x="330" y="290" width="110" height="75" rx="14" fill="#DCEBD4" />
-          <text x="385" y="330" textAnchor="middle" fill="#4D7C4D" fontSize="10" fontWeight="600">
-            Daydream Gardens
+          <rect x="330" y="290" width="110" height="75" rx="14" fill="#D1E7D1" />
+          <text x="385" y="330" textAnchor="middle" fill="#166534" fontSize="10" fontWeight="600">
+            Lalbagh Gardens
           </text>
 
-          {/* River */}
+          {/* Lake / Canal */}
           <path
             d="M 0 360 Q 180 310 320 350 T 600 320 L 600 400 L 0 400 Z"
             fill="#CFE4F5"
@@ -119,7 +119,7 @@ export function SimulatedDeliveryMap({
           </g>
 
           {/* Secondary Streets */}
-          <g stroke="#FAF7F2" strokeWidth="4" fill="none">
+          <g stroke="#FAFBF9" strokeWidth="4" fill="none">
             <line x1="0" y1="65" x2="600" y2="65" />
             <line x1="0" y1="170" x2="600" y2="170" />
             <line x1="0" y1="260" x2="600" y2="260" />
@@ -128,39 +128,39 @@ export function SimulatedDeliveryMap({
             <line x1="520" y1="0" x2="520" y2="400" />
           </g>
 
-          {/* Roundabout (Mysterious Shortcut Zone) */}
-          <circle cx="345" cy="195" r="22" fill="#E6DFD3" stroke="#FFFFFF" strokeWidth="8" />
-          <text x="345" y="164" textAnchor="middle" fill="#8C7B6E" fontSize="9" fontWeight="600">
-            Quantum Roundabout
+          {/* Roundabout */}
+          <circle cx="345" cy="195" r="22" fill="#DCE4DC" stroke="#FFFFFF" strokeWidth="8" />
+          <text x="345" y="164" textAnchor="middle" fill="#64746B" fontSize="9" fontWeight="600">
+            Domlur Circle
           </text>
 
           {/* Road Labels */}
-          <text x="210" y="114" fill="#9A8D82" fontSize="9" fontWeight="600">
-            100 FEET IMAGINARY RD
+          <text x="210" y="114" fill="#768478" fontSize="9" fontWeight="600">
+            100 FEET ROAD
           </text>
-          <text x="370" y="214" fill="#9A8D82" fontSize="9" fontWeight="600">
-            DOPAMINE BLVD
+          <text x="370" y="214" fill="#768478" fontSize="9" fontWeight="600">
+            MG ROAD EXPRESSWAY
           </text>
 
           {/* Planned Route Polyline */}
           <path
             d={routePathD}
             fill="none"
-            stroke="#FF4B1F"
+            stroke="#16A34A"
             strokeWidth="10"
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity="0.14"
+            opacity="0.18"
           />
           <path
             d={routePathD}
             fill="none"
-            stroke="#FF4B1F"
+            stroke="#15803D"
             strokeWidth="3.5"
             strokeDasharray="7 6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            opacity="0.9"
+            opacity="0.95"
           />
 
           {/* Restaurant Pin */}
@@ -178,12 +178,12 @@ export function SimulatedDeliveryMap({
 
           {/* Customer Pin */}
           <g transform={`translate(${customerCoords.x}, ${customerCoords.y})`}>
-            <circle r="16" fill="#15803D" opacity="0.18" />
-            <circle r="11" fill="#15803D" stroke="#FFFFFF" strokeWidth="2.5" />
+            <circle r="16" fill="#065F46" opacity="0.18" />
+            <circle r="11" fill="#065F46" stroke="#FFFFFF" strokeWidth="2.5" />
             <text y="3.5" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">
               H
             </text>
-            <rect x="-46" y="16" width="92" height="20" rx="6" fill="#15803D" />
+            <rect x="-46" y="16" width="92" height="20" rx="6" fill="#065F46" />
             <text y="29.5" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="600">
               {customerLabel.slice(0, 15)}
             </text>
@@ -191,9 +191,8 @@ export function SimulatedDeliveryMap({
 
           {/* Moving Delivery Partner Marker */}
           <g transform={`translate(${partnerPos.x}, ${partnerPos.y})`}>
-            <circle r="18" fill="#FF4B1F" opacity="0.22" />
-            <circle r="12" fill="#FF4B1F" stroke="#FFFFFF" strokeWidth="2.5" />
-            {/* Scooter / Courier icon inside marker */}
+            <circle r="18" fill="#16A34A" opacity="0.24" />
+            <circle r="12" fill="#15803D" stroke="#FFFFFF" strokeWidth="2.5" />
             <circle cx="-3" cy="3" r="2.2" fill="#FFFFFF" />
             <circle cx="4" cy="3" r="2.2" fill="#FFFFFF" />
             <path d="M-4 1 L1 1 L3 -3 L5 -3" stroke="#FFFFFF" strokeWidth="1.8" fill="none" strokeLinecap="round" />
@@ -201,7 +200,7 @@ export function SimulatedDeliveryMap({
         </svg>
 
         <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-lg border border-stone-200 shadow-sm text-xs text-stone-700">
-          Courier: <span className="font-semibold text-stone-900">{partnerName}</span>
+          Partner: <span className="font-semibold text-stone-900">{partnerName}</span>
         </div>
       </div>
     </div>

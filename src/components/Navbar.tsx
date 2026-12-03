@@ -80,19 +80,19 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FCFAF7]/95 backdrop-blur-md border-b border-stone-200/80">
+    <header className="sticky top-0 z-40 bg-[#F8FAF8]/95 backdrop-blur-md border-b border-stone-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Brand + Location */}
         <div className="flex items-center gap-4 shrink-0">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#FF4B1F] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-[#15803D] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
             aria-label="DOPOMOMO Home"
           >
-            <DopomomoLogo size={32} />
+            <DopomomoLogo size={36} />
             <span className="font-display font-extrabold text-xl tracking-tight text-stone-900">
-              DOPOMOMO
+              DOPO<span className="text-[#15803D]">MOMO</span>
             </span>
           </button>
 
@@ -103,7 +103,7 @@ export function Navbar() {
               aria-expanded={locationOpen}
               className="flex items-center gap-1.5 text-sm text-stone-600 hover:text-stone-900 py-1.5 px-2.5 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <MapPin className="w-4 h-4 text-[#FF4B1F] shrink-0" />
+              <MapPin className="w-4 h-4 text-[#15803D] shrink-0" />
               <span className="max-w-[165px] truncate font-medium">
                 {selectedLocation.label}
               </span>
@@ -113,7 +113,7 @@ export function Navbar() {
             {locationOpen && (
               <div className="absolute left-0 mt-2 w-64 bg-white rounded-xl shadow-lg border border-stone-200 py-2 z-50">
                 <p className="px-3 py-1 text-xs font-medium text-stone-400">
-                  Fictional Delivery Zones
+                  Delivery Areas
                 </p>
                 {DELIVERY_LOCATIONS.map((loc) => (
                   <button
@@ -123,9 +123,9 @@ export function Navbar() {
                       setSelectedLocation(loc.id);
                       setLocationOpen(false);
                     }}
-                    className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-orange-50 transition-colors cursor-pointer ${
+                    className={`w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-emerald-50 transition-colors cursor-pointer ${
                       loc.id === selectedLocation.id
-                        ? 'text-[#FF4B1F] font-semibold'
+                        ? 'text-[#15803D] font-semibold'
                         : 'text-stone-700'
                     }`}
                   >
@@ -159,7 +159,7 @@ export function Navbar() {
                     setSearchFocused(true);
                   }}
                   placeholder="Search restaurants, biryani, pizza..."
-                  className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-stone-200 rounded-lg text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#FF4B1F]"
+                  className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-stone-200 rounded-lg text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#15803D]"
                 />
               </div>
             </form>
@@ -183,7 +183,7 @@ export function Navbar() {
                                 setSearchFocused(false);
                                 navigate(`/search?q=${encodeURIComponent(term)}`);
                               }}
-                              className="px-2.5 py-1 text-xs bg-stone-100 hover:bg-orange-50 hover:text-[#FF4B1F] rounded-md text-stone-700 cursor-pointer"
+                              className="px-2.5 py-1 text-xs bg-stone-100 hover:bg-emerald-50 hover:text-[#15803D] rounded-md text-stone-700 cursor-pointer"
                             >
                               {term}
                             </button>
@@ -192,10 +192,10 @@ export function Navbar() {
                       </div>
                     )}
                     <p className="text-xs font-medium text-stone-400 mb-1.5 px-1">
-                      Popular Cravings
+                      Popular Searches
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {['Margherita Pizza', 'Chicken Dum Biryani', 'Double Cheese Burger', 'Dosa', 'Lava Cake'].map(
+                      {['Steamed Momos', 'Margherita Pizza', 'Chicken Dum Biryani', 'Double Cheese Burger', 'Dosa'].map(
                         (pop) => (
                           <button
                             key={pop}
@@ -206,7 +206,7 @@ export function Navbar() {
                               setSearchFocused(false);
                               navigate(`/search?q=${encodeURIComponent(pop)}`);
                             }}
-                            className="px-2.5 py-1 text-xs bg-orange-50/70 hover:bg-orange-100 rounded-md text-[#C2410C] font-medium cursor-pointer"
+                            className="px-2.5 py-1 text-xs bg-emerald-50/80 hover:bg-emerald-100 rounded-md text-[#166534] font-medium cursor-pointer"
                           >
                             {pop}
                           </button>
@@ -237,7 +237,7 @@ export function Navbar() {
                             {r.cuisineLabel}
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-[#FF4B1F]">
+                        <span className="text-xs font-medium text-[#15803D]">
                           Restaurant
                         </span>
                       </button>
@@ -269,7 +269,7 @@ export function Navbar() {
                   </div>
                 ) : (
                   <p className="text-sm text-stone-500 py-2 px-1">
-                    No imaginary matches for "{searchQuery}". Try "Pizza" or "Biryani".
+                    No dishes or kitchens found for "{searchQuery}". Try "Pizza" or "Biryani".
                   </p>
                 )}
               </div>
@@ -282,7 +282,7 @@ export function Navbar() {
               onClick={() => navigate('/restaurants')}
               className={`hover:text-stone-900 whitespace-nowrap shrink-0 cursor-pointer ${
                 currentPath.startsWith('/restaurants')
-                  ? 'text-[#FF4B1F] font-semibold'
+                  ? 'text-[#15803D] font-semibold'
                   : ''
               }`}
             >
@@ -299,7 +299,7 @@ export function Navbar() {
               type="button"
               onClick={() => navigate('/orders')}
               className={`hover:text-stone-900 whitespace-nowrap shrink-0 cursor-pointer ${
-                currentPath === '/orders' ? 'text-[#FF4B1F] font-semibold' : ''
+                currentPath === '/orders' ? 'text-[#15803D] font-semibold' : ''
               }`}
             >
               Orders
@@ -312,11 +312,11 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => navigate('/wallet')}
-            aria-label={`Wallet balance ${user.walletBalance} DOPOMOMO Credits`}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-[#C2410C] text-xs font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            aria-label={`Wallet balance ₹${user.walletBalance.toLocaleString('en-IN')}`}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#166534] text-xs font-semibold font-mono tabular-nums whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
-            <Wallet className="w-3.5 h-3.5 text-[#FF4B1F]" />
-            <span>{user.walletBalance.toLocaleString('en-IN')} CR</span>
+            <Wallet className="w-3.5 h-3.5 text-[#15803D]" />
+            <span>₹{user.walletBalance.toLocaleString('en-IN')}</span>
           </button>
 
           <div className="relative" ref={notifRef}>
@@ -329,7 +329,7 @@ export function Navbar() {
             >
               <Bell className="w-4 h-4" />
               {unreadNotificationsCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#FF4B1F] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#15803D] text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {unreadNotificationsCount}
                 </span>
               )}
@@ -339,12 +339,12 @@ export function Navbar() {
               <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-stone-200 p-3 z-50">
                 <div className="flex items-center justify-between pb-2 border-b border-stone-100">
                   <span className="text-sm font-semibold text-stone-900">
-                    Simulation Alerts
+                    Order Updates
                   </span>
                   <button
                     type="button"
                     onClick={markAllNotificationsRead}
-                    className="text-xs font-medium text-[#FF4B1F] hover:underline cursor-pointer"
+                    className="text-xs font-medium text-[#15803D] hover:underline cursor-pointer"
                   >
                     Mark all read
                   </button>
@@ -352,7 +352,7 @@ export function Navbar() {
                 <div className="max-h-72 overflow-y-auto divide-y divide-stone-100 mt-1">
                   {notifications.length === 0 ? (
                     <p className="text-xs text-stone-500 py-4 text-center">
-                      No simulation notifications yet.
+                      No notifications yet.
                     </p>
                   ) : (
                     notifications.slice(0, 8).map((n) => (
@@ -380,7 +380,7 @@ export function Navbar() {
             type="button"
             onClick={() => setCartDrawerOpen(true)}
             aria-label={`Open cart (${totalItems} items)`}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FF4B1F] hover:bg-[#E63B11] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             <span className="tabular-nums">Cart ({totalItems})</span>
@@ -401,7 +401,7 @@ export function Navbar() {
               onClick={() => navigate('/profile')}
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
-              <User className="w-3.5 h-3.5 text-[#FF4B1F]" />
+              <User className="w-3.5 h-3.5 text-[#15803D]" />
               <span className="max-w-[90px] truncate">{user.name}</span>
             </button>
           )}
@@ -441,7 +441,7 @@ export function Navbar() {
                 navigate('/restaurants');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50"
             >
               Restaurants
             </button>
@@ -451,9 +451,9 @@ export function Navbar() {
                 navigate('/wallet');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50 font-mono tabular-nums"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50 font-mono tabular-nums"
             >
-              Wallet ({user.walletBalance} CR)
+              Wallet (₹{user.walletBalance.toLocaleString('en-IN')})
             </button>
             <button
               type="button"
@@ -461,7 +461,7 @@ export function Navbar() {
                 navigate('/orders');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50"
             >
               Order History
             </button>
@@ -471,7 +471,7 @@ export function Navbar() {
                 navigate('/achievements');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50"
             >
               Achievements
             </button>
@@ -481,9 +481,9 @@ export function Navbar() {
                 navigate('/stats');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50"
             >
-              Statistics
+              Insights
             </button>
             <button
               type="button"
@@ -491,7 +491,7 @@ export function Navbar() {
                 navigate('/settings');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-orange-50"
+              className="text-left px-3 py-2 rounded-lg bg-stone-50 hover:bg-emerald-50"
             >
               Settings
             </button>
@@ -501,7 +501,7 @@ export function Navbar() {
                 navigate(user.isGuest ? '/login' : '/profile');
                 setMobileMenuOpen(false);
               }}
-              className="text-left px-3 py-2 rounded-lg bg-orange-50 text-[#FF4B1F] font-semibold col-span-2"
+              className="text-left px-3 py-2 rounded-lg bg-emerald-50 text-[#15803D] font-semibold col-span-2"
             >
               {user.isGuest ? 'Sign In / Create Account' : `Profile (${user.name})`}
             </button>
