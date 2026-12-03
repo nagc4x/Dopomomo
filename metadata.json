@@ -1,0 +1,6 @@
+{
+  "name": "DOPOMOMO",
+  "description": "Order it. Pay for it. Dream about it. An entertaining imaginary food delivery simulation game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
